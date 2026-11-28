@@ -69,7 +69,7 @@ The design is a reference for layout, style and content, not a pixel-perfect spe
 
 ## 6. App requirements recap
 
-- One language at a time, switchable in Settings; default from the phone's language. Arabic switches the whole layout to RTL (React Native needs an app reload when the direction changes; handle that cleanly).
+- One language at a time, switchable in Settings. **Arabic is the main and default language:** the app opens in Arabic on first launch, whatever the phone's language, and stays in Arabic until the user switches to English. Arabic switches the whole layout to RTL (React Native needs an app reload when the direction changes; handle that cleanly).
 - Numbers: decide and keep consistent whether Arabic text uses Western digits (72%) or Arabic-Indic digits (٧٢٪). The design uses Western digits; keep that unless told otherwise.
 - Times shown in the user's time zone (Asia/Amman by default), relative where it helps ("5 min ago").
 - Tokens stored with `expo-secure-store`, never in plain storage.

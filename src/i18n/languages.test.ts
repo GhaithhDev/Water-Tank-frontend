@@ -3,24 +3,17 @@ import { describe, expect, it } from '@jest/globals';
 import { isAppLanguage, isRightToLeft, resolveStartLanguage } from './languages';
 
 describe('resolveStartLanguage', () => {
+  it('starts in Arabic when the user has not chosen a language', () => {
+    expect(resolveStartLanguage(null)).toBe('ar');
+  });
+
   it('uses the saved language when it is supported', () => {
-    expect(resolveStartLanguage('ar', ['en'])).toBe('ar');
+    expect(resolveStartLanguage('en')).toBe('en');
+    expect(resolveStartLanguage('ar')).toBe('ar');
   });
 
-  it('ignores a saved value that is not a supported language', () => {
-    expect(resolveStartLanguage('fr', ['ar'])).toBe('ar');
-  });
-
-  it('picks the first supported phone language in preference order', () => {
-    expect(resolveStartLanguage(null, ['fr', 'en', 'ar'])).toBe('en');
-  });
-
-  it('skips phone languages the OS could not report', () => {
-    expect(resolveStartLanguage(null, [null, 'ar'])).toBe('ar');
-  });
-
-  it('falls back to English when nothing matches', () => {
-    expect(resolveStartLanguage(null, ['fr', 'de'])).toBe('en');
+  it('starts in Arabic when the saved value is not a supported language', () => {
+    expect(resolveStartLanguage('fr')).toBe('ar');
   });
 });
 

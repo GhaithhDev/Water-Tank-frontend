@@ -1,9 +1,7 @@
 /**
- * Choosing the app language: at startup (saved choice or the phone's
- * language) and when the user switches it in the app.
+ * Choosing the app language: at startup (the saved choice, otherwise Arabic)
+ * and when the user switches it in the app.
  */
-import { getLocales } from 'expo-localization';
-
 import { readStoredValue, STORAGE_KEYS, writeStoredValue } from '@/lib/local-storage';
 
 import { i18n, initI18n } from './i18n';
@@ -16,9 +14,7 @@ import { applyLayoutDirection, type LayoutDirectionResult } from './layout-direc
  * reload to change direction; the caller should then render nothing.
  */
 export async function setUpAppLanguage(): Promise<LayoutDirectionResult> {
-  const savedLanguage = await readStoredValue(STORAGE_KEYS.language);
-  const deviceLanguageCodes = getLocales().map((locale) => locale.languageCode);
-  const language = resolveStartLanguage(savedLanguage, deviceLanguageCodes);
+  const language = resolveStartLanguage(await readStoredValue(STORAGE_KEYS.language));
 
   const direction = await applyLayoutDirection(language);
   if (direction === 'reloading') {

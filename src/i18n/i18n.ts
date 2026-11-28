@@ -5,7 +5,7 @@
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import { FALLBACK_LANGUAGE, type AppLanguage } from './languages';
+import { DEFAULT_LANGUAGE, type AppLanguage } from './languages';
 import ar from './locales/ar.json';
 import en from './locales/en.json';
 
@@ -14,7 +14,7 @@ export const i18n = createInstance();
 export async function initI18n(language: AppLanguage): Promise<void> {
   await i18n.use(initReactI18next).init({
     lng: language,
-    fallbackLng: FALLBACK_LANGUAGE,
+    fallbackLng: DEFAULT_LANGUAGE,
     resources: {
       ar: { translation: ar },
       en: { translation: en },

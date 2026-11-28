@@ -1,5 +1,7 @@
 /**
  * The languages the app supports and how the starting language is chosen.
+ * Arabic is the app's main language: it is used until the user picks
+ * English, whatever language the phone is set to.
  * Pure functions only, so they are easy to test.
  */
 
@@ -7,8 +9,8 @@ export const SUPPORTED_LANGUAGES = ['ar', 'en'] as const;
 
 export type AppLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
-/** Used when neither a saved choice nor the phone's languages match. */
-export const FALLBACK_LANGUAGE: AppLanguage = 'en';
+/** The main language: shown on first launch and when a translation is missing. */
+export const DEFAULT_LANGUAGE: AppLanguage = 'ar';
 
 const RIGHT_TO_LEFT_LANGUAGES: readonly AppLanguage[] = ['ar'];
 
@@ -21,20 +23,11 @@ export function isRightToLeft(language: AppLanguage): boolean {
 }
 
 /**
- * The language to start in: the user's saved choice if valid, otherwise the
- * first of the phone's preferred languages that we support (in the phone's
- * order of preference), otherwise English.
+ * The language to start in: the user's saved choice if valid, otherwise
+ * Arabic.
  *
  * @param savedLanguage the value stored by a previous language switch, if any
- * @param deviceLanguageCodes ISO 639-1 codes from the phone, most preferred first
  */
-export function resolveStartLanguage(
-  savedLanguage: string | null,
-  deviceLanguageCodes: readonly (string | null)[],
-): AppLanguage {
-  if (isAppLanguage(savedLanguage)) {
-    return savedLanguage;
-  }
-  const deviceMatch = deviceLanguageCodes.find(isAppLanguage);
-  return deviceMatch ?? FALLBACK_LANGUAGE;
+export function resolveStartLanguage(savedLanguage: string | null): AppLanguage {
+  return isAppLanguage(savedLanguage) ? savedLanguage : DEFAULT_LANGUAGE;
 }

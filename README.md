@@ -47,7 +47,7 @@ Fetched data is saved on the phone for offline use, so after switching scenarios
 
 ## Language and right-to-left
 
-The app starts in the phone's language (Arabic or English, otherwise English) and remembers the user's choice. Switching between Arabic and English reloads the app, because React Native only changes layout direction on a reload. Use `start`/`end` in styles, never `left`/`right`, and `DirectionalIcon` for arrows and chevrons so they flip in Arabic.
+Arabic is the main language: the app opens in Arabic on first launch, whatever the phone's language, and remembers the user's choice once they switch. Switching between Arabic and English reloads the app, because React Native only changes layout direction on a reload. Use `start`/`end` in styles, never `left`/`right`, and `DirectionalIcon` for arrows and chevrons so they flip in Arabic.
 
 ## One-time setup (Windows)
 
