@@ -1,0 +1,12 @@
+# pnpm settings for this repo (it is a single package, not a monorepo).
+
+# React Native's native build tooling (Gradle, CocoaPods autolinking) expects a
+# flat node_modules like npm creates. Expo documents "hoisted" as the safe
+# choice for pnpm, and it avoids build failures in the later development builds.
+nodeLinker: hoisted
+
+# pnpm blocks dependency install scripts unless listed here.
+# @parcel/watcher (pulled in by jest-expo's tooling) ships prebuilt binaries
+# as optional packages, so its source-build fallback script is not needed.
+allowBuilds:
+  '@parcel/watcher': false
