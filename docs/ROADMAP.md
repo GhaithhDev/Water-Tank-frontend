@@ -8,7 +8,7 @@ Status: ✅ done · 🟡 in progress · ⬜ not started
 
 | # | Milestone | Repo | Depends on | Status |
 |---|---|---|---|---|
-| 0 | Project setup | app | — | ⬜ |
+| 0 | Project setup | app | — | ✅ |
 | 1 | Foundations | app | 0 | ⬜ |
 | 2 | Main screens on mock data | app | 1 | ⬜ |
 | 3 | Remaining screens on mock data | app | 2, login method decided | ⬜ |

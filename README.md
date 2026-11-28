@@ -6,7 +6,131 @@ React Native (Expo) app for monitoring home water tanks: levels, history, and al
 - What we're building and what's decided: [`docs/PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md)
 - Screen designs: [`docs/design/screens.png`](docs/design/screens.png)
 - Milestones for the whole product: [`docs/ROADMAP.md`](docs/ROADMAP.md)
-- First steps for Claude Code: [`docs/KICKOFF.md`](docs/KICKOFF.md)
+- Decisions (ADRs): [`docs/adr/`](docs/adr/)
 - Backend repo: https://github.com/GhaithhDev/Water-Tank-backend
 
-Setup and run instructions will be added in milestone 0.
+## Tech in one line
+
+Expo SDK 58 (React Native 0.88), TypeScript (strict), Expo Router, TanStack Query, i18next, react-native-svg, Reanimated, pnpm. Everything runs in **Expo Go**; push notifications (milestone 6) will need a development build.
+
+## Project layout
+
+```
+src/
+  app/          Expo Router routes (screens only wire things together)
+  features/     One folder per feature: tanks, groups, alerts, stats, settings, onboarding
+  components/   Shared UI components (no feature logic)
+  api/          API client (mock data in src/api/mock/ until the API exists)
+  i18n/         Translations (ar, en) and RTL helpers
+  theme/        Colours, spacing, typography tokens
+  lib/          Small shared utilities
+  __tests__/    Tests that can't live next to their file (anything under src/app/)
+docs/adr/       Architecture decision records
+```
+
+Folders appear as milestones fill them. Tests sit next to the file they test (`thing.ts` → `thing.test.ts`), except for files in `src/app/`: Expo Router treats every file there as a screen.
+
+## One-time setup (Windows)
+
+1. Install **Node.js 24 LTS** from https://nodejs.org (check: `node -v` prints `v24.x`).
+2. Install **pnpm**: `npm install -g pnpm` (check: `pnpm -v` prints `12.x`).
+3. Install **Git** and clone the repo, then install the packages:
+
+```powershell
+git clone https://github.com/GhaithhDev/Water-Tank-frontend.git
+```
+
+```powershell
+cd Water-Tank-frontend
+```
+
+```powershell
+pnpm install
+```
+
+## Run on your iPhone with Expo Go
+
+1. On the iPhone, install **Expo Go** from the App Store, or update it if you already have it. Open Expo Go → **Settings**: it must list **SDK 58** as supported. Expo Go runs only the newest SDK, so after an Expo Go update the project may need an SDK upgrade.
+2. Connect the iPhone and the PC to the **same Wi-Fi network**.
+3. In the project folder on the PC, start the development server:
+
+```powershell
+pnpm start
+```
+
+4. The first time, Windows Firewall asks whether to allow **Node.js** on networks: allow it on **Private networks**. (If you dismissed it, open *Windows Security → Firewall & network protection → Allow an app through firewall* and tick *Private* for Node.js.) Your home Wi-Fi must be set to the *Private* network profile in Windows settings.
+5. A QR code appears in the terminal. Open the iPhone's **Camera** app, point it at the QR code and tap the banner that appears. The app opens in Expo Go.
+6. Edit a file and save: the app on the phone updates within a second or two. Shake the phone to open the developer menu (reload, performance monitor).
+
+**If the phone can't connect** (spinner, then "Could not connect to development server"): some routers block devices from talking to each other (guest networks, "AP isolation"). Use a tunnel instead, which works over the internet:
+
+```powershell
+pnpm start --tunnel
+```
+
+The first time, Expo asks to install `@expo/ngrok`; answer yes.
+
+## Run in the Android emulator
+
+### 1. Install Android Studio (once)
+
+1. Download **Android Studio** from https://developer.android.com/studio and run the installer with the default options (or run `winget install Google.AndroidStudio`).
+2. Open Android Studio. The setup wizard downloads the **Android SDK**; choose *Standard* and accept the licences. The SDK goes to `%LOCALAPPDATA%\Android\Sdk`.
+3. Turn on hardware acceleration so the emulator runs at a usable speed: press Start, type **Turn Windows features on or off**, tick **Windows Hypervisor Platform**, click OK and restart the PC. (Skip this if Android Studio says acceleration is already working.)
+
+### 2. Tell Expo where the SDK is (once)
+
+Expo needs the `ANDROID_HOME` variable and the `adb` tool on the PATH. Run these two commands in PowerShell, then **close and reopen** your terminals (and the Claude app or VS Code, so they see the change):
+
+```powershell
+[Environment]::SetEnvironmentVariable('ANDROID_HOME', "$env:LOCALAPPDATA\Android\Sdk", 'User')
+```
+
+```powershell
+[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ";$env:LOCALAPPDATA\Android\Sdk\platform-tools", 'User')
+```
+
+Check it worked in a new terminal: `adb --version` prints a version.
+
+### 3. Create an emulator with Google Play (once)
+
+1. In Android Studio's welcome screen, open **More Actions → Virtual Device Manager** (inside a project: *View → Tool Windows → Device Manager*).
+2. Click **+** (*Create Virtual Device*).
+3. Choose the **Phone** category and a device **with the Google Play icon** in the *Play Store* column, for example **Pixel 8**. Click *Next*.
+4. Choose a system image for a recent Android version whose name says **Google Play** (for example *API 36, Google Play, x86_64*). Click the download icon next to it if needed, wait for it to finish, then click *Next*.
+
+   A Google Play image is needed later for push notifications, which use Google Play services.
+
+5. Keep the defaults and click **Finish**.
+
+### 4. Run the app
+
+1. In the Device Manager, click the ▶ button next to your emulator and wait until the Android home screen appears.
+2. In the project folder:
+
+```powershell
+pnpm android
+```
+
+   Expo installs **Expo Go** inside the emulator the first time and opens the app. (If `pnpm start` is already running, press `a` in its terminal instead.)
+
+3. To reload, press `r` in the terminal. To open the developer menu in the emulator, press `Ctrl+M`.
+
+Push notifications don't work in Expo Go. From milestone 6 we'll use an Expo **development build** in the emulator for them; this README will get those steps then.
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `pnpm start` | Start the development server (QR code for Expo Go) |
+| `pnpm android` | Start it and open the app in a running Android emulator |
+| `pnpm lint` | ESLint (code rules) and Prettier (formatting) checks |
+| `pnpm format` | Fix formatting with Prettier |
+| `pnpm typecheck` | TypeScript type-check |
+| `pnpm test` | Run the tests (Jest with `jest-expo`) |
+
+CI runs `lint`, `typecheck` and `test` on every pull request (`.github/workflows/ci.yml`). Run the same three locally before pushing.
+
+## Adding a dependency
+
+Install native packages with `npx expo install <package>`, which picks the version that matches our Expo SDK. Plain JavaScript packages can use `pnpm add <package>`. Before adding anything, check that it works in Expo Go, and record what it does, why, and its licence in the pull request (CLAUDE.md §3).
