@@ -49,6 +49,10 @@ Fetched data is saved on the phone for offline use, so after switching scenarios
 
 Arabic is the main language: the app opens in Arabic on first launch, whatever the phone's language, and remembers the user's choice once they switch. Switching between Arabic and English reloads the app, because React Native only changes layout direction on a reload. Use `start`/`end` in styles, never `left`/`right`, and `DirectionalIcon` for arrows and chevrons so they flip in Arabic.
 
+**Expo Go limit:** Expo Go resets right-to-left settings whenever it opens a project, so switching language in Expo Go may leave Arabic laid out left-to-right (the app logs a yellow warning when this happens). This is [documented by Expo](https://docs.expo.dev/guides/localization/) and doesn't affect real builds. Check right-to-left behaviour in a development build; the Arabic text itself can still be reviewed in Expo Go.
+
+Text goes through `AppText`, which sets `textAlign: 'left'`: React Native treats that as the start edge, so it becomes right-aligned in Arabic.
+
 ## One-time setup (Windows)
 
 1. Install **Node.js 24 LTS** from https://nodejs.org (check: `node -v` prints `v24.x`).

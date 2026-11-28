@@ -45,6 +45,8 @@ export function AppText({ variant = 'body', tone = 'primary', style, ...rest }: 
 }
 
 const styles = StyleSheet.create({
-  // Aligns to the start edge: left in English, right in Arabic.
-  base: { textAlign: 'auto' },
+  // React Native treats 'left' as the start edge: left in English, right in
+  // Arabic. Leaving it unset would pin text to the physical left in both.
+  // https://docs.expo.dev/guides/localization/ ("Text alignment")
+  base: { textAlign: 'left' },
 });

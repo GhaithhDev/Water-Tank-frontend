@@ -27,5 +27,9 @@ export async function initI18n(language: AppLanguage): Promise<void> {
       console.error(`Missing translation "${key}" for ${languages.join(', ')}`);
     },
     returnNull: false,
+    // Translations are bundled and ready before the first screen renders, so
+    // nothing needs to suspend. Suspending only happened when a hot reload in
+    // development replaced this module, and froze the screen.
+    react: { useSuspense: false },
   });
 }
