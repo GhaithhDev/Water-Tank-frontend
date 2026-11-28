@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+coverage/
+pnpm-lock.yaml
+
+# Markdown is hand-written, and CLAUDE.md and docs/ROADMAP.md are shared with
+# the api repo; reformatting them here would make the copies drift apart.
+*.md
