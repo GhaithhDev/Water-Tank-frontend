@@ -17,18 +17,37 @@ Expo SDK 58 (React Native 0.88), TypeScript (strict), Expo Router, TanStack Quer
 
 ```
 src/
-  app/          Expo Router routes (screens only wire things together)
-  features/     One folder per feature: tanks, groups, alerts, stats, settings, onboarding
+  app/          Expo Router routes: one-line files that point at a feature's screen
+  features/     One folder per feature: screens, components and TanStack Query hooks
+                (home, tanks, groups, alerts, stats, settings, onboarding, account,
+                and startup for app-wide providers and first-launch work)
   components/   Shared UI components (no feature logic)
   api/          API client (mock data in src/api/mock/ until the API exists)
   i18n/         Translations (ar, en) and RTL helpers
   theme/        Colours, spacing, typography tokens
   lib/          Small shared utilities
-  __tests__/    Tests that can't live next to their file (anything under src/app/)
 docs/adr/       Architecture decision records
 ```
 
-Folders appear as milestones fill them. Tests sit next to the file they test (`thing.ts` → `thing.test.ts`), except for files in `src/app/`: Expo Router treats every file there as a screen.
+Tests sit next to the file they test (`thing.ts` → `thing.test.ts`). Never put a test inside `src/app/`: Expo Router treats every file there as a screen, which is why route files only re-export a screen from `src/features/`.
+
+## Mock data (until the API exists)
+
+The app runs on fake data from `src/api/mock/` (a household with three tanks: Rooftop 72%, Ground 35%, Garden 12%). Feature hooks such as `useTanks()` read it through TanStack Query, so milestone 5 swaps in the real API without touching the screens.
+
+To see the loading, empty and error states, start the app with a mock scenario:
+
+```powershell
+$env:EXPO_PUBLIC_MOCK_SCENARIO = 'slow'; pnpm start --clear
+```
+
+Scenarios: `normal` (default), `slow` (4-second responses), `empty` (a new account with no tanks), `error` (every request fails). `--clear` makes Metro pick up the changed variable. To go back, close that terminal or run `Remove-Item Env:EXPO_PUBLIC_MOCK_SCENARIO`, then `pnpm start --clear`.
+
+Fetched data is saved on the phone for offline use, so after switching scenarios a screen may still show the data from the previous run until it refetches (in `error`, it keeps showing it: that's the intended offline behaviour).
+
+## Language and right-to-left
+
+The app starts in the phone's language (Arabic or English, otherwise English) and remembers the user's choice. Switching between Arabic and English reloads the app, because React Native only changes layout direction on a reload. Use `start`/`end` in styles, never `left`/`right`, and `DirectionalIcon` for arrows and chevrons so they flip in Arabic.
 
 ## One-time setup (Windows)
 
