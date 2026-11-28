@@ -69,7 +69,7 @@ docs/adr/
 | Push | Expo Push Service | Free, one API for Android and iOS |
 | Firmware | PlatformIO, Arduino framework on ESP32-C3 | Simple, well-documented |
 | Hosting | One Oracle VM, Docker Compose, Caddy for HTTPS | See project plan |
-| Tests | Vitest (unit), real Postgres for integration | Fast, and no mocked database surprises |
+| Tests | Vitest (api unit), jest-expo (app, see app ADR 0004), real Postgres for integration | Fast, and no mocked database surprises; jest-expo is Expo's supported React Native setup |
 
 Do not add a new runtime dependency without saying in the PR what it does, why existing code can't, and its licence. Prefer the standard library and existing dependencies.
 

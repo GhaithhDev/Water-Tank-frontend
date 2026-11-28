@@ -1,0 +1,7 @@
+# Store and check out text files with LF on every OS, so Prettier, CI (Linux)
+# and Windows working copies agree regardless of core.autocrlf.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ttf binary
