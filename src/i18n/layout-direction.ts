@@ -3,17 +3,19 @@
  * with the chosen language.
  *
  * React Native fixes the direction when the JavaScript bundle starts, so a
- * change only takes effect after a reload. We set the new direction, then
- * reload the app once (Expo's documented approach). A stored marker stops an
- * endless reload loop if a platform refuses the change.
+ * change only takes effect after a reload. We set the new direction and ask
+ * for a reload (Expo's documented approach). Reloading is best effort: if the
+ * app is still running after a grace period, the platform ignored the request,
+ * so we carry on in the current direction instead of waiting forever. A
+ * stored marker remembers the failed attempt, so later launches don't retry
+ * (and wait) every time; an explicit language switch always tries again.
  *
- * Expo Go is one such platform: it resets right-to-left settings whenever it
- * opens a project, so switching direction there works only sometimes. That is
- * a known Expo Go limit, not an app bug; development and store builds apply it.
+ * Expo Go is a platform that ignores or undoes this: it resets right-to-left
+ * settings whenever it opens a project. That is a known Expo Go limit, not an
+ * app bug; development and store builds apply the direction.
  * https://docs.expo.dev/guides/localization/ ("Dynamically overriding RTL settings")
  */
-import { reloadAppAsync } from 'expo';
-import Constants, { ExecutionEnvironment } from 'expo-constants';
+import { isRunningInExpoGo, reloadAppAsync } from 'expo';
 import { I18nManager } from 'react-native';
 
 import {
@@ -25,10 +27,14 @@ import {
 
 import { isRightToLeft, type AppLanguage } from './languages';
 
-export type LayoutDirectionResult = 'alreadyApplied' | 'reloading';
+/**
+ * How long to wait for a requested reload before assuming it was ignored, in
+ * ms. A reload normally replaces the running app within a second.
+ */
+export const RELOAD_GRACE_PERIOD_MS = 3000;
 
-function isRunningInExpoGo(): boolean {
-  return Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+function wait(milliseconds: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
 function reportDirectionNotApplied(language: AppLanguage): void {
@@ -39,23 +45,33 @@ function reportDirectionNotApplied(language: AppLanguage): void {
     );
     return;
   }
-  console.error(`Layout direction for "${language}" could not be applied after a reload`);
+  console.error(`Layout direction for "${language}" could not be applied with a reload`);
 }
 
-export async function applyLayoutDirection(language: AppLanguage): Promise<LayoutDirectionResult> {
+async function requestReload(): Promise<void> {
+  // Some platforms never settle this promise when they ignore the request.
+  void reloadAppAsync('Layout direction changed with the app language').catch((error: unknown) => {
+    console.error('Reloading to change layout direction failed', error);
+  });
+  await wait(RELOAD_GRACE_PERIOD_MS);
+}
+
+/**
+ * Makes the layout direction match `language`, reloading the app if needed.
+ * Resolves when the app should carry on rendering: either the direction
+ * already matched, or the reload didn't happen (and was reported).
+ */
+export async function applyLayoutDirection(language: AppLanguage): Promise<void> {
   const shouldBeRightToLeft = isRightToLeft(language);
   if (I18nManager.isRTL === shouldBeRightToLeft) {
     await removeStoredValue(STORAGE_KEYS.layoutDirectionReloadAttempt);
-    return 'alreadyApplied';
+    return;
   }
 
-  const previousAttempt = await readStoredValue(STORAGE_KEYS.layoutDirectionReloadAttempt);
-  if (previousAttempt === language) {
-    // We already reloaded for this language and the direction still didn't
-    // change. Carry on in the wrong direction rather than reload forever.
+  const failedAttempt = await readStoredValue(STORAGE_KEYS.layoutDirectionReloadAttempt);
+  if (failedAttempt === language) {
     reportDirectionNotApplied(language);
-    await removeStoredValue(STORAGE_KEYS.layoutDirectionReloadAttempt);
-    return 'alreadyApplied';
+    return;
   }
 
   await writeStoredValue(STORAGE_KEYS.layoutDirectionReloadAttempt, language);
@@ -63,6 +79,12 @@ export async function applyLayoutDirection(language: AppLanguage): Promise<Layou
   // English layout; forceRTL makes Arabic right-to-left on any phone.
   I18nManager.allowRTL(shouldBeRightToLeft);
   I18nManager.forceRTL(shouldBeRightToLeft);
-  await reloadAppAsync('Layout direction changed with the app language');
-  return 'reloading';
+  await requestReload();
+  // Still running: the reload was ignored.
+  reportDirectionNotApplied(language);
+}
+
+/** Lets an explicit language switch try the reload again after a failed one. */
+export function forgetFailedDirectionChange(): Promise<void> {
+  return removeStoredValue(STORAGE_KEYS.layoutDirectionReloadAttempt);
 }

@@ -27,11 +27,15 @@ export function useLanguageSwitch(): LanguageSwitch {
 
   const switchLanguage = () => {
     setIsSwitching(true);
-    changeAppLanguage(nextLanguage).catch((error: unknown) => {
-      // Saving the choice failed (storage error); stay in the current language.
-      console.error('Switching the app language failed', error);
-      setIsSwitching(false);
-    });
+    changeAppLanguage(nextLanguage)
+      .catch((error: unknown) => {
+        // Saving the choice failed (storage error); stay in the current language.
+        console.error('Switching the app language failed', error);
+      })
+      .finally(() => {
+        // Reached only when no reload happened (e.g. Expo Go ignored it).
+        setIsSwitching(false);
+      });
   };
 
   return { currentLanguage, nextLanguage, isSwitching, switchLanguage };
