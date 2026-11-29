@@ -1,6 +1,7 @@
 /**
  * Root layout. Keeps the splash screen up while fonts, the language and the
- * onboarding flag load, then shows onboarding (first run) or the main app.
+ * onboarding flag load, then shows onboarding (first run) or the main app,
+ * with the low-water alert as a modal over it.
  * Stack.Protected sends the user to whichever group of screens is allowed.
  */
 import { useFonts } from 'expo-font';
@@ -11,6 +12,7 @@ import { useEffect } from 'react';
 import { OnboardingProvider, useOnboarding } from '@/features/onboarding/onboarding-state';
 import { AppProviders } from '@/features/startup/app-providers';
 import { useAppStartup } from '@/features/startup/use-app-startup';
+import { SelectedTankProvider } from '@/features/tanks/selected-tank';
 import { colors, fontAssets } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
@@ -31,6 +33,10 @@ function RootNavigator() {
       <Stack.Protected guard={hasCompletedOnboarding}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="tanks" />
+        <Stack.Screen
+          name="low-water-alert"
+          options={{ presentation: 'transparentModal', animation: 'fade' }}
+        />
       </Stack.Protected>
     </Stack>
   );
@@ -62,8 +68,10 @@ export default function RootLayout() {
   return (
     <AppProviders>
       <OnboardingProvider initialHasCompletedOnboarding={startup.hasCompletedOnboarding}>
-        <StatusBar style="light" />
-        <RootNavigator />
+        <SelectedTankProvider initialSelectedTankId={startup.selectedTankId}>
+          <StatusBar style="light" />
+          <RootNavigator />
+        </SelectedTankProvider>
       </OnboardingProvider>
     </AppProviders>
   );
