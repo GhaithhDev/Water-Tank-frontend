@@ -27,7 +27,7 @@ Numbers use Western digits in both languages (as in the design) until decided ot
 - Missing translations show up in development and are caught by type-checking.
 - The API can use the same JSON format and i18next on the server for notification text if we want one format everywhere.
 - Changing direction needs an app reload; the language switch must explain this or do it smoothly.
-- If Hermes's built-in `Intl.PluralRules` support turns out to be incomplete on a platform, add the `intl-pluralrules` polyfill (an extra dependency; ask first).
+- Hermes (the app's JavaScript engine) has no `Intl.PluralRules`, so every count used the "other" form on phones ("3 يوم", "1 days"). The app loads the `intl-pluralrules` polyfill (ISC licence, no dependencies, approved 2026-11-29) before i18next; it installs itself only where `Intl.PluralRules` is missing or incomplete. `src/i18n/plurals.test.ts` removes `Intl.PluralRules` to check this.
 
 ## Update — 2026-11-29
 

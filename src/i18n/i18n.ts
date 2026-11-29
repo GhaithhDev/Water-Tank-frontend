@@ -2,6 +2,11 @@
  * The single i18next instance the app translates with. Translations are
  * bundled JSON, so initialising does no network or disk work.
  */
+// i18next picks plural forms ("1 day" / "3 days", Arabic's six forms) with
+// Intl.PluralRules, which Hermes (the app's JavaScript engine) doesn't have.
+// Without this, every count used the "other" form. It only installs itself
+// where Intl.PluralRules is missing or incomplete. See ADR 0002.
+import 'intl-pluralrules';
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
