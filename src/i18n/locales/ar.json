@@ -1,6 +1,21 @@
 {
   "common": {
-    "back": "رجوع"
+    "back": "رجوع",
+    "retry": "حاول مرة أخرى",
+    "gotIt": "حسناً",
+    "cancel": "إلغاء",
+    "loading": "جارٍ التحميل",
+    "comingSoonTitle": "قريباً",
+    "comingSoonMessage": "هذا الجزء من التطبيق قيد التطوير."
+  },
+  "states": {
+    "errorTitle": "تعذّر التحميل",
+    "errorMessage": "تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
+    "offlineWithData": "أنت غير متصل. تُعرض بيانات آخر تحديث {{timeAgo}}.",
+    "offlineNoData": "أنت غير متصل. اتصل بالإنترنت لتحميل بياناتك."
+  },
+  "time": {
+    "updated": "آخر تحديث {{timeAgo}}"
   },
   "languages": {
     "en": "English",
@@ -9,9 +24,23 @@
     "switchTo": "تغيير اللغة إلى {{language}}"
   },
   "onboarding": {
-    "title": "راقب خزان المياه من أي مكان",
-    "subtitle": "اعرف كمية المياه لديك، واحصل على تنبيه لحظة وصول المياه.",
-    "getStarted": "ابدأ"
+    "pages": {
+      "monitor": {
+        "title": "راقب خزان المياه من أي مكان",
+        "subtitle": "اعرف مستوى كل خزان وكمية المياه لديك باللتر من هاتفك."
+      },
+      "alerts": {
+        "title": "اعرف لحظة وصول المياه",
+        "subtitle": "احصل على تنبيه عند بدء ضخ المياه وعند توقفها."
+      },
+      "usage": {
+        "title": "خطّط بناءً على سجل استهلاكك",
+        "subtitle": "تابع استهلاكك اليومي، وعدد مرات التعبئة، وموعد وصول المياه القادم."
+      }
+    },
+    "next": "التالي",
+    "getStarted": "ابدأ",
+    "pageIndicator": "الصفحة {{current}} من {{total}}"
   },
   "tabs": {
     "home": "الرئيسية",
@@ -20,28 +49,124 @@
     "settings": "الإعدادات"
   },
   "home": {
-    "title": "الرئيسية",
-    "myTanks": "خزاناتي"
+    "greeting": "مرحباً، {{name}}",
+    "currentLevel": "مستوى المياه الحالي",
+    "levelA11y": "{{tankName}}: مستوى المياه {{percent}}",
+    "daysRemainingTitle": "الكمية المتبقية",
+    "daysRemainingValue_zero": "أقل من يوم",
+    "daysRemainingValue_one": "حوالي يوم واحد",
+    "daysRemainingValue_two": "حوالي يومين",
+    "daysRemainingValue_few": "حوالي {{count}} أيام",
+    "daysRemainingValue_many": "حوالي {{count}} يوماً",
+    "daysRemainingValue_other": "حوالي {{count}} يوم",
+    "volumeTitle": "كمية المياه",
+    "litres": "{{litres}} لتر",
+    "status": {
+      "good": "الخزان بحالة جيدة",
+      "medium": "مستوى المياه ينخفض",
+      "low": "المياه على وشك النفاد"
+    },
+    "latestUpdates": "آخر التحديثات",
+    "viewAll": "عرض الكل",
+    "noUpdates": "لا توجد تحديثات بعد",
+    "notificationsButton_zero": "الإشعارات، لا توجد إشعارات غير مقروءة",
+    "notificationsButton_one": "الإشعارات، إشعار واحد غير مقروء",
+    "notificationsButton_two": "الإشعارات، إشعاران غير مقروءين",
+    "notificationsButton_few": "الإشعارات، {{count}} إشعارات غير مقروءة",
+    "notificationsButton_many": "الإشعارات، {{count}} إشعاراً غير مقروء",
+    "notificationsButton_other": "الإشعارات، {{count}} إشعار غير مقروء",
+    "noTanksTitle": "لا توجد خزانات بعد",
+    "noTanksMessage": "أضف خزانك الأول لترى مستوى المياه فيه هنا.",
+    "openMyTanks": "الانتقال إلى خزاناتي"
   },
   "stats": {
-    "title": "الإحصائيات"
+    "title": "الإحصائيات",
+    "ranges": {
+      "24h": "24 ساعة",
+      "week": "أسبوع",
+      "month": "شهر"
+    },
+    "chartA11y": "مستوى المياه في {{tankName}} خلال آخر {{range}}، الآن {{percent}}",
+    "noHistory": "لا يوجد سجل بعد. يظهر الرسم البياني عند وصول القراءات.",
+    "averageUseTitle": "متوسط الاستهلاك اليومي",
+    "averageUseValue": "{{litres}} لتر",
+    "fillsTitle": "عدد مرات التعبئة هذا الشهر",
+    "fillsValue_zero": "لا توجد مرات",
+    "fillsValue_one": "مرة واحدة",
+    "fillsValue_two": "مرتان",
+    "fillsValue_few": "{{count}} مرات",
+    "fillsValue_many": "{{count}} مرة",
+    "fillsValue_other": "{{count}} مرة",
+    "nextArrivalTitle": "موعد وصول المياه القادم",
+    "nextArrivalValue": "المتوقع: {{day}}"
   },
   "notifications": {
-    "title": "الإشعارات"
+    "title": "الإشعارات",
+    "deleteAll": "مسح كل الإشعارات",
+    "deleteConfirmTitle": "مسح كل الإشعارات؟",
+    "deleteConfirmMessage": "سيؤدي هذا إلى حذف جميع الإشعارات من القائمة.",
+    "deleteConfirm": "مسح",
+    "new": "جديد",
+    "emptyTitle": "لا توجد إشعارات",
+    "emptyMessage": "ستظهر هنا التنبيهات الخاصة بخزاناتك.",
+    "types": {
+      "waterArrived": {
+        "title": "وصلت المياه!",
+        "body": "بدأت المياه بالتدفق إلى {{groupName}}."
+      },
+      "waterStopped": {
+        "title": "توقف وصول المياه",
+        "body": "أُضيف {{litres}} لتر إلى {{groupName}}."
+      },
+      "tankFull": {
+        "title": "الخزان امتلأ!",
+        "body": "وصل {{tankName}} إلى {{percent}}."
+      },
+      "lowWater": {
+        "title": "المياه على وشك النفاد!",
+        "body": "مستوى {{tankName}} هو {{percent}}."
+      },
+      "lowBattery": {
+        "title": "البطارية منخفضة",
+        "body": "استبدل بطاريات حساس {{tankName}}."
+      },
+      "deviceOffline": {
+        "title": "الحساس غير متصل",
+        "body": "لم يرسل حساس {{tankName}} أي قراءة مؤخراً."
+      }
+    }
   },
   "settings": {
     "title": "الإعدادات",
     "language": "لغة التطبيق",
-    "myTanks": "خزاناتي"
+    "myTanks": "خزاناتي",
+    "notifications": "إعدادات الإشعارات",
+    "tankSharing": "مشاركة الخزان",
+    "deviceStatus": "حالة الجهاز",
+    "deviceConnected": "متصل",
+    "devicesOffline_zero": "كل الأجهزة متصلة",
+    "devicesOffline_one": "جهاز واحد غير متصل",
+    "devicesOffline_two": "جهازان غير متصلين",
+    "devicesOffline_few": "{{count}} أجهزة غير متصلة",
+    "devicesOffline_many": "{{count}} جهازاً غير متصل",
+    "devicesOffline_other": "{{count}} جهاز غير متصل",
+    "helpSupport": "المساعدة والدعم"
   },
   "tanks": {
     "title": "إدارة الخزانات",
-    "levelPercent": "{{percent}}%",
+    "addTank": "إضافة خزان جديد",
     "awaitingFirstReading": "بانتظار أول قراءة",
+    "showOnHome": "يعرض هذا الخزان في الرئيسية",
+    "emptyTitle": "لا توجد خزانات بعد",
+    "emptyMessage": "ستظهر هنا الخزانات التي تضيفها.",
     "status": {
       "good": "جيد",
       "medium": "متوسط",
       "low": "منخفض"
     }
+  },
+  "lowWaterAlert": {
+    "title": "المياه على وشك النفاد!",
+    "message": "مستوى {{tankName}} هو {{percent}}."
   }
 }
