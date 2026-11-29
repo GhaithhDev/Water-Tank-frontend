@@ -35,7 +35,12 @@ function RootNavigator() {
         <Stack.Screen name="tanks" />
         <Stack.Screen
           name="low-water-alert"
-          options={{ presentation: 'transparentModal', animation: 'fade' }}
+          options={{
+            presentation: 'transparentModal',
+            animation: 'fade',
+            // Let the screen behind show through the dimmed overlay.
+            contentStyle: { backgroundColor: 'transparent' },
+          }}
         />
       </Stack.Protected>
     </Stack>
