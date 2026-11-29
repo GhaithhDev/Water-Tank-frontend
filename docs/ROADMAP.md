@@ -10,7 +10,7 @@ Status: ✅ done · 🟡 in progress · ⬜ not started
 |---|---|---|---|---|
 | 0 | Project setup | app | — | ✅ |
 | 1 | Foundations | app | 0 | ✅ |
-| 2 | Main screens on mock data | app | 1 | ⬜ |
+| 2 | Main screens on mock data | app | 1 | 🟡 |
 | 3 | Remaining screens on mock data | app | 2, login method decided | ⬜ |
 | 4A | Backend foundations (runs locally) | api | — (can run alongside 0–3) | ⬜ |
 | 4B | App endpoints and user auth | api | 4A, `docs/api-needs.md` from 2–3, login method decided | ⬜ |
