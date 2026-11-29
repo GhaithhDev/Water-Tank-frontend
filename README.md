@@ -49,7 +49,7 @@ Fetched data is saved on the phone for offline use, so after switching scenarios
 
 Arabic is the main language: the app opens in Arabic on first launch, whatever the phone's language, and remembers the user's choice once they switch. Switching between Arabic and English reloads the app, because React Native only changes layout direction on a reload. Use `start`/`end` in styles, never `left`/`right`, and `DirectionalIcon` for arrows and chevrons so they flip in Arabic.
 
-**Expo Go limit:** Expo Go resets right-to-left settings whenever it opens a project, so switching language in Expo Go may leave Arabic laid out left-to-right (the app logs a yellow warning when this happens). This is [documented by Expo](https://docs.expo.dev/guides/localization/) and doesn't affect real builds. Check right-to-left behaviour in a development build; the Arabic text itself can still be reviewed in Expo Go.
+**Expo Go limit:** Expo Go resets right-to-left settings whenever it opens a project, so switching language in Expo Go may leave Arabic laid out left-to-right (the app logs a yellow warning when this happens). This is [documented by Expo](https://docs.expo.dev/guides/localization/) and doesn't affect real builds. Right-to-left behaviour must be checked in a [development build](#development-builds-not-set-up-yet); the Arabic text itself can still be reviewed in Expo Go.
 
 Text goes through `AppText`, which sets `textAlign: 'left'`: React Native treats that as the start edge, so it becomes right-aligned in Arabic.
 
@@ -139,14 +139,24 @@ pnpm android
 
 3. To reload, press `r` in the terminal. To open the developer menu in the emulator, press `Ctrl+M`.
 
-Push notifications don't work in Expo Go. From milestone 6 we'll use an Expo **development build** in the emulator for them; this README will get those steps then.
+You can also start the emulator without Android Studio (use your emulator's name; `emulator -list-avds` lists them):
+
+```powershell
+& "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -avd Pixel_8_API_37
+```
+
+## Development builds (not set up yet)
+
+Expo Go can't be trusted for **right-to-left layout** (it resets the direction setting) and doesn't support **push notifications**, so both need a development build: our own app, built from this repo and installed in the emulator. It isn't set up yet.
+
+What we learned trying it on Windows: the native build compiles C++ code (for Reanimated) into folders whose paths contain the project path twice, and the build tool bundled with the Android SDK (ninja 1.10) can't handle paths over 260 characters, even with Windows long paths enabled. A local build therefore needs the project in a **short folder** such as `C:\dev\watertank-app`. Building in Expo's cloud (EAS Build) avoids the problem.
 
 ## Scripts
 
 | Command | What it does |
 |---|---|
 | `pnpm start` | Start the development server (QR code for Expo Go) |
-| `pnpm android` | Start it and open the app in a running Android emulator |
+| `pnpm android` | Start it and open the app in Expo Go in a running Android emulator |
 | `pnpm lint` | ESLint (code rules) and Prettier (formatting) checks |
 | `pnpm format` | Fix formatting with Prettier |
 | `pnpm typecheck` | TypeScript type-check |
