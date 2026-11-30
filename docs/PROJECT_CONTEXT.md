@@ -21,6 +21,8 @@ Read this together with `CLAUDE.md` (the coding rules). This file explains what 
 | Backend | NestJS + PostgreSQL on one Oracle Cloud server (Docker Compose, Caddy for HTTPS) |
 | API contract | The API publishes an OpenAPI spec; this app generates its typed client from it with orval. No hand-written API types. |
 | Push | `expo-notifications` + Expo Push Service (FCM on Android, APNs on iOS) |
+| Login | Email + password; password reset by an emailed 6-digit code (ADR 0005) |
+| Sharing | The household owner shares an invite code; members see every tank (ADR 0005) |
 | Maths | All level/volume/estimate maths happens in the API. The app only displays values. |
 
 ## 3. Current state
@@ -38,7 +40,7 @@ Read this together with `CLAUDE.md` (the coding rules). This file explains what 
 - **Fill event** — water started arriving / stopped, with start time, end time and litres added. Used for "Fills this month" and "Expected next water arrival".
 - **Alert / notification** — water arrived, water stopped / tank full, low water, low battery, device offline. Every alert is also kept in the in-app notifications list.
 
-**Tank status levels (proposal, confirm before release):** Good ≥ 50%, Medium 20–49%, Low < 20%. Colours: green, orange, red. Keep the thresholds in one constant; they may become per-tank settings later.
+**Tank status levels (confirmed 2026-11-30, ADR 0005):** Good ≥ 50%, Medium 20–49%, Low < 20%. Colours: green, orange, red. Keep the thresholds in one constant; they may become per-tank settings later.
 
 ## 5. Screens (see `docs/design/screens.png`)
 
@@ -90,7 +92,6 @@ Until the API exists:
 - Chart library (for example victory-native, or hand-drawn with `react-native-svg`).
 - i18n library (for example i18next + react-i18next with expo-localization).
 - Animation library (Reanimated is the usual choice with Expo).
-- Auth method details (email + password at least; phone number / OTP is common in Jordan and may matter).
 - App name, brand colours and logo (the design is a starting point).
 
 Propose a choice with a short reason, record it as an ADR in `docs/adr/`, then proceed.

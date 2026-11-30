@@ -6,7 +6,12 @@
     "cancel": "Cancel",
     "loading": "Loading",
     "comingSoonTitle": "Coming soon",
-    "comingSoonMessage": "This part of the app is on its way."
+    "comingSoonMessage": "This part of the app is on its way.",
+    "save": "Save",
+    "remove": "Remove",
+    "done": "Done",
+    "next": "Next",
+    "openSettings": "Open settings"
   },
   "states": {
     "errorTitle": "Couldn't load this",
@@ -69,7 +74,9 @@
     "notificationsButton_other": "Notifications, {{count}} unread",
     "noTanksTitle": "No tanks yet",
     "noTanksMessage": "Add your first tank to see its water level here.",
-    "openMyTanks": "Go to My tanks"
+    "groupAndTank": "{{groupName}} · {{tankName}}",
+    "changeTank": "Choose which tank to show",
+    "joinHint": "Join a household that already has tanks, with an invite code"
   },
   "stats": {
     "title": "Statistics",
@@ -134,7 +141,10 @@
     "deviceConnected": "Connected",
     "devicesOffline_one": "{{count}} offline",
     "devicesOffline_other": "{{count}} offline",
-    "helpSupport": "Help & support"
+    "helpSupport": "Help & support",
+    "signOut": "Log out",
+    "signOutConfirmTitle": "Log out?",
+    "signOutConfirmMessage": "You'll stop getting alerts on this phone until you log in again."
   },
   "tanks": {
     "title": "My tanks",
@@ -147,10 +157,334 @@
       "good": "Good",
       "medium": "Medium",
       "low": "Low"
+    },
+    "openDetails": "Opens this tank's details",
+    "errors": {
+      "notFound": "This tank was removed."
     }
   },
   "lowWaterAlert": {
     "title": "Water is running low!",
     "message": "{{tankName}} is at {{percent}}."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "offline": "You're offline. Connect to the internet and try again.",
+    "waitingForConnection": "You're offline. This will be sent when you're back online."
+  },
+  "validation": {
+    "required": "Please fill this in.",
+    "tooLong": "Use at most {{nameMax}} characters.",
+    "invalidEmail": "Enter an email address like name@example.com.",
+    "passwordTooShort": "Use at least {{passwordMin}} characters.",
+    "passwordTooLong": "Use at most {{passwordMax}} characters.",
+    "invalidResetCode": "Enter the 6-digit code from the email.",
+    "invalidNumber": "Enter a whole number of centimetres.",
+    "dimensionOutOfRange": "Enter a size between {{minCm}} and {{maxCm}} cm.",
+    "invalidInviteCode": "Invite codes have 8 letters and numbers, like ABCD-2345.",
+    "invalidDeviceId": "Enter the sensor ID printed on the label, like WT-7K2M9Q.",
+    "invalidClaimCode": "Enter the 6-digit code printed on the label."
+  },
+  "auth": {
+    "fields": {
+      "name": "Your name",
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "New password",
+      "newPasswordHint": "At least {{passwordMin}} characters.",
+      "resetCode": "Code from the email"
+    },
+    "errors": {
+      "invalidCredentials": "Wrong email or password.",
+      "emailTaken": "An account with this email already exists. Log in instead.",
+      "invalidResetCode": "This code is wrong or has expired. Send a new one."
+    },
+    "signIn": {
+      "title": "Log in",
+      "subtitle": "Log in to see your tanks.",
+      "forgotPassword": "Forgot password?",
+      "submit": "Log in",
+      "toSignUp": "New here? Create an account"
+    },
+    "signUp": {
+      "title": "Create account",
+      "subtitle": "Create an account to add your tanks and get alerts.",
+      "submit": "Create account",
+      "toSignIn": "Already have an account? Log in"
+    },
+    "forgotPassword": {
+      "title": "Forgot password",
+      "subtitle": "Enter your account's email. We'll send you a code to choose a new password.",
+      "submit": "Send code"
+    },
+    "resetPassword": {
+      "title": "New password",
+      "codeSent": "If {{email}} has an account, we've sent it a 6-digit code. It can take a few minutes.",
+      "codeResent": "We've sent a new code to {{email}}.",
+      "submit": "Change password",
+      "resend": "Send the code again",
+      "doneTitle": "Password changed",
+      "doneMessage": "Log in with your new password."
+    }
+  },
+  "selectTank": {
+    "title": "Choose a tank"
+  },
+  "groups": {
+    "createTitle": "New group",
+    "renameTitle": "Rename group",
+    "explanation": "A group is the tanks at one place, like your house or the farm. Water arrival alerts are sent per group.",
+    "nameLabel": "Group name",
+    "namePlaceholder": "e.g. My house",
+    "optionsFor": "Options for {{name}}",
+    "rename": "Rename",
+    "delete": "Delete group",
+    "deleteConfirmTitle": "Delete {{name}}?",
+    "deleteConfirmMessage": "The group is removed. Its alert history stays in Notifications.",
+    "deleteFailedTitle": "Couldn't delete the group",
+    "noTanksInGroup": "No tanks in this group yet.",
+    "errors": {
+      "notFound": "This group no longer exists.",
+      "notFoundHint": "It may have been deleted on another phone.",
+      "notEmpty": "This group still has tanks. Move them to another group or remove them first."
+    }
+  },
+  "tankForm": {
+    "editTitle": "Edit tank",
+    "nameLabel": "Tank name",
+    "namePlaceholder": "e.g. Rooftop tank",
+    "groupLabel": "Group",
+    "shapeLabel": "Tank shape",
+    "measureInside": "Measure the inside of the tank, in centimetres.",
+    "shapes": {
+      "verticalCylinder": "Standing round",
+      "horizontalCylinder": "Lying round",
+      "rectangular": "Box"
+    },
+    "dimensions": {
+      "diameter": "Diameter (cm)",
+      "height": "Height (cm)",
+      "length": "Length (cm)",
+      "width": "Width (cm)"
+    },
+    "dimensionHints": {
+      "diameter": "Straight across the inside of the round part.",
+      "height": "From the inside bottom to the top.",
+      "length": "The longest inside side.",
+      "width": "The inside side across from the length."
+    }
+  },
+  "tankDetail": {
+    "title": "Tank",
+    "edit": "Edit tank",
+    "capacity": "Holds {{capacity}} litres",
+    "volumeOfCapacity": "{{volume}} of {{capacity}} litres",
+    "showOnHome": "Show on Home",
+    "remove": "Remove tank",
+    "removeConfirmTitle": "Remove {{name}}?",
+    "removeConfirmMessage": "The tank leaves your account and its sensor can be added again. Past alerts stay in Notifications.",
+    "removeFailedTitle": "Couldn't remove the tank",
+    "device": {
+      "title": "Sensor",
+      "connection": "Connection",
+      "online": "Online",
+      "offline": "Offline",
+      "lastSeen": "Last report",
+      "battery": "Batteries",
+      "batteryStatus": {
+        "ok": "OK",
+        "low": "Low, replace soon"
+      },
+      "signal": "Wi-Fi signal",
+      "signalStrength": {
+        "strong": "Strong",
+        "fair": "Fair",
+        "weak": "Weak"
+      },
+      "sensorId": "Sensor ID",
+      "firmware": "Software version",
+      "notYet": "Not yet"
+    }
+  },
+  "addTank": {
+    "title": "Add tank",
+    "step": "Step {{current}} of {{total}}",
+    "finishLater": "Finish later",
+    "scan": {
+      "title": "Scan the sensor",
+      "scanDescription": "Point the camera at the QR code on the sensor's label.",
+      "typeDescription": "Type the sensor ID and the 6-digit code printed on the sensor's label.",
+      "cameraA11y": "Camera view for scanning the sensor's QR code",
+      "cameraTitle": "Allow the camera",
+      "cameraReason": "The app uses the camera only to read the QR code on your sensor.",
+      "allowCamera": "Allow camera",
+      "cameraBlockedTitle": "Camera is off for this app",
+      "cameraBlocked": "Turn on the camera for this app in your phone's settings, or type the code instead.",
+      "typeInstead": "Type the code instead",
+      "useCamera": "Scan the QR code instead",
+      "deviceIdLabel": "Sensor ID",
+      "claimCodeLabel": "Code on the label",
+      "errors": {
+        "notASensor": "This QR code isn't from a tank sensor. Scan the code on the sensor's label.",
+        "invalidClaim": "We couldn't find a sensor with this ID and code. Check the label and try again.",
+        "alreadyClaimed": "This sensor is already on an account. If it's yours, remove it from that tank first."
+      }
+    },
+    "details": {
+      "title": "Name your tank",
+      "description": "Give it a name you'll recognise, and choose where it is.",
+      "defaultGroupName": "My home",
+      "firstGroupExplanation": "Tanks at one place make a group. Name your first one; you can add more later."
+    },
+    "shape": {
+      "title": "Shape and size",
+      "description": "The app uses these to work out how many litres your tank holds.",
+      "submit": "Add tank"
+    },
+    "wifi": {
+      "title": "Connect the sensor to Wi-Fi",
+      "description": "The sensor needs your home Wi-Fi to send readings.",
+      "steps": {
+        "powerOn": "Put the batteries in the sensor. Its light blinks blue when it's ready to set up.",
+        "joinSensorWifi": "On this phone, open Wi-Fi settings and join the network that starts with \"TankSensor\".",
+        "chooseHomeWifi": "A setup page opens. Choose your home Wi-Fi and type its password.",
+        "comeBack": "When the page says the sensor is connected, come back to this app."
+      },
+      "homeWifiNote": "The sensor works with 2.4 GHz Wi-Fi, which almost every home router has.",
+      "done": "The sensor is connected"
+    },
+    "firstReading": {
+      "title": "Waiting for the first reading",
+      "description": "The sensor sends its first reading a minute or so after joining Wi-Fi.",
+      "waiting": "Waiting for the sensor…",
+      "arrived": "Your tank is set up!",
+      "openTank": "Open the tank",
+      "noTank": "This tank wasn't created. Start adding it again from My tanks.",
+      "tipsTitle": "Taking longer than usual?",
+      "tips": {
+        "range": "Check the sensor is within reach of your Wi-Fi. Rooftops can be far from the router.",
+        "password": "Check you typed the Wi-Fi password correctly.",
+        "batteries": "Check the batteries are fresh and put in the right way round.",
+        "retry": "If nothing helps, repeat the Wi-Fi steps. Your tank is saved; it will update once the sensor connects."
+      }
+    }
+  },
+  "notificationSettings": {
+    "title": "Notifications",
+    "description": "Choose which alerts reach this phone. Turning one off keeps the others.",
+    "inAppNote": "Every alert still appears in the Notifications tab, even when it's turned off here.",
+    "saveFailedTitle": "Couldn't save this setting",
+    "categories": {
+      "waterArriving": {
+        "title": "Water arriving",
+        "description": "When mains water starts flowing into a group's tanks."
+      },
+      "tankFullOrStopped": {
+        "title": "Tank full / water stopped",
+        "description": "When a tank fills up or the water supply stops."
+      },
+      "lowWater": {
+        "title": "Low water",
+        "description": "When a tank's level gets low."
+      },
+      "lowBattery": {
+        "title": "Low battery",
+        "description": "When a sensor's batteries need replacing."
+      },
+      "deviceOffline": {
+        "title": "Sensor offline",
+        "description": "When a sensor stops reporting."
+      }
+    }
+  },
+  "batteryGuide": {
+    "title": "Get alerts on time",
+    "description": "Some phones pause apps in the background to save battery, which can delay alerts by hours. Allow this app to run in the background:",
+    "openAppSettings": "Open this app's settings",
+    "menuNamesVary": "Menu names differ between phone models and Android versions. Look for the closest match.",
+    "moreModels": "Guides for more phone models (dontkillmyapp.com)",
+    "brands": {
+      "xiaomi": {
+        "name": "Xiaomi, Redmi, POCO",
+        "steps": [
+          "In this app's settings, turn on Autostart.",
+          "Under Battery saver, choose No restrictions.",
+          "In recent apps, hold this app's card and tap the lock, so it isn't closed when you clear apps."
+        ]
+      },
+      "huawei": {
+        "name": "Huawei, Honor",
+        "steps": [
+          "Open Settings > Battery > App launch, and find this app.",
+          "Turn off Manage automatically, then turn on Auto-launch, Secondary launch and Run in background."
+        ]
+      },
+      "oppo": {
+        "name": "Oppo, Realme, OnePlus",
+        "steps": [
+          "In this app's settings, open Battery usage and allow background activity and auto launch.",
+          "Turn off battery optimisation for this app if your phone offers it."
+        ]
+      },
+      "samsung": {
+        "name": "Samsung",
+        "steps": [
+          "In this app's settings, open Battery and choose Unrestricted.",
+          "In Settings > Battery > Background usage limits, make sure this app isn't in Sleeping apps or Deep sleeping apps."
+        ]
+      },
+      "other": {
+        "name": "Other phones",
+        "steps": ["In this app's settings, open Battery and choose Unrestricted or Don't optimise."]
+      }
+    }
+  },
+  "sharing": {
+    "title": "Tank sharing",
+    "description": "Everyone in your household sees the same tanks and gets their own alerts.",
+    "memberNote": "Only the household owner can invite people.",
+    "invite": {
+      "codeLabel": "Invite code",
+      "none": "Create a code and send it to the person you want to add. They enter it in the app after logging in.",
+      "create": "Create invite code",
+      "expires": "Expires {{timeFromNow}}",
+      "share": "Share the code",
+      "shareMessage": "Join my household in the Water Tank app to see our tanks. In the app, open Settings > Tank sharing > Join a household and enter this code: {{code}}",
+      "replace": "Make a new code",
+      "replaceTitle": "Make a new code?",
+      "replaceMessage": "The current code will stop working. People who already joined stay in the household.",
+      "createFailedTitle": "Couldn't make an invite code"
+    },
+    "members": {
+      "title": "Members",
+      "you": "{{name}} (you)",
+      "roles": {
+        "owner": "Owner",
+        "member": "Member"
+      },
+      "removeA11y": "Remove {{name}} from the household",
+      "removeTitle": "Remove {{name}}?",
+      "removeMessage": "They will no longer see your tanks or get their alerts.",
+      "removeFailedTitle": "Couldn't remove this person"
+    },
+    "leave": {
+      "button": "Leave household",
+      "confirmTitle": "Leave this household?",
+      "confirmMessage": "You'll no longer see its tanks or get their alerts. You can join again with a new invite code.",
+      "failedTitle": "Couldn't leave the household",
+      "ownerCannotLeave": "The owner can't leave their own household."
+    },
+    "join": {
+      "title": "Join a household",
+      "description": "Enter the invite code someone in the household sent you.",
+      "codeLabel": "Invite code",
+      "submit": "Join",
+      "doneTitle": "You've joined the household",
+      "doneMessage": "Its tanks now appear on Home and in My tanks.",
+      "errors": {
+        "invalidInvite": "This code is wrong or has expired. Ask for a new one.",
+        "householdNotEmpty": "Your account already has tanks. Only an account without tanks can join another household."
+      }
+    }
   }
 }

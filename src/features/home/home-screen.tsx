@@ -1,10 +1,10 @@
 /**
- * Home tab: greeting, the selected tank's level, time left and volume, its
- * status, and the latest alerts. Pops up the low-water alert when a new one
- * arrives. Loading, empty (no tanks), error and offline states come from
- * QueryContent and OfflineBanner.
+ * Home tab: greeting, the group and tank being shown (tap to switch), the
+ * tank's level, time left and volume, its status, and the latest alerts.
+ * Pops up the low-water alert when a new one arrives. A new account with no
+ * tanks is offered to add one or to join someone's household. Loading,
+ * error and offline states come from QueryContent and OfflineBanner.
  */
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -14,18 +14,18 @@ import { IconButton } from '@/components/icon-button';
 import { OfflineBanner } from '@/components/offline-banner';
 import { QueryContent } from '@/components/query-content';
 import { Screen } from '@/components/screen';
+import { SecondaryButton } from '@/components/secondary-button';
 import { MessageState } from '@/components/state-views';
 import { useCurrentUser } from '@/features/account/account-queries';
 import { useUnreadNotificationCount } from '@/features/alerts/notification-queries';
 import { useLowWaterAlertPopup } from '@/features/alerts/use-open-notification';
 import { LanguageToggle } from '@/features/settings/components/language-toggle';
 import { useSelectedTank } from '@/features/tanks/selected-tank';
-import { colors, spacing } from '@/theme';
+import { spacing } from '@/theme';
 
 import { LatestUpdates } from './components/latest-updates';
 import { TankOverview } from './components/tank-overview';
-
-const TANK_NAME_ICON_SIZE = 18;
+import { TankSwitcher } from './components/tank-switcher';
 
 function HomeHeader() {
   const { t } = useTranslation();
@@ -48,17 +48,26 @@ function HomeHeader() {
 function NoTanks() {
   const { t } = useTranslation();
   return (
-    <MessageState
-      icon="water-outline"
-      title={t('home.noTanksTitle')}
-      message={t('home.noTanksMessage')}
-      action={{
-        label: t('home.openMyTanks'),
-        onPress: () => {
-          router.push('/tanks');
-        },
-      }}
-    />
+    <>
+      <MessageState
+        icon="water-outline"
+        title={t('home.noTanksTitle')}
+        message={t('home.noTanksMessage')}
+        action={{
+          label: t('tanks.addTank'),
+          onPress: () => {
+            router.push('/add-tank/scan');
+          },
+        }}
+      />
+      <SecondaryButton
+        label={t('sharing.join.title')}
+        accessibilityHint={t('home.joinHint')}
+        onPress={() => {
+          router.push('/join-household');
+        }}
+      />
+    </>
   );
 }
 
@@ -76,12 +85,7 @@ export function HomeScreen() {
           {t('home.greeting', { name: displayName })}
         </AppText>
       ) : null}
-      {tank ? (
-        <View style={styles.tankName}>
-          <Ionicons name="home" size={TANK_NAME_ICON_SIZE} color={colors.textSecondary} />
-          <AppText tone="secondary">{tank.name}</AppText>
-        </View>
-      ) : null}
+      {tank ? <TankSwitcher tank={tank} /> : null}
       <QueryContent query={tanksQuery} isEmpty={(tanks) => tanks.length === 0} empty={<NoTanks />}>
         {() => (tank ? <TankOverview tank={tank} /> : null)}
       </QueryContent>
@@ -98,5 +102,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.screenHorizontal,
     paddingVertical: spacing.sm,
   },
-  tankName: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
 });

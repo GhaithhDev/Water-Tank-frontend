@@ -11,7 +11,7 @@ Status: ✅ done · 🟡 in progress · ⬜ not started
 | 0 | Project setup | app | — | ✅ |
 | 1 | Foundations | app | 0 | ✅ |
 | 2 | Main screens on mock data | app | 1 | ✅ |
-| 3 | Remaining screens on mock data | app | 2, login method decided | ⬜ |
+| 3 | Remaining screens on mock data | app | 2, login method decided | 🟡 |
 | 4A | Backend foundations (runs locally) | api | — (can run alongside 0–3) | ⬜ |
 | 4B | App endpoints and user auth | api | 4A, `docs/api-needs.md` from 2–3, login method decided | ⬜ |
 | 4C | Deploy to Oracle | api | 4B, Oracle account and server | ⬜ |
@@ -47,7 +47,7 @@ See `docs/KICKOFF.md`. Home, My Tanks, Statistics, Notifications, Settings and t
 - Tank sharing: invite another person to the household.
 - Complete `docs/api-needs.md`.
 
-**Decide first:** login method (email + password, phone + SMS code, or both). SMS costs money per message.
+**Decided (2026-11-30, app ADR 0005):** email + password, password reset by an emailed code, sharing by invite code.
 
 **Done when:** every flow a user needs can be clicked through on mock data, and `docs/api-needs.md` lists every endpoint and field.
 
@@ -128,8 +128,8 @@ Can start now, alongside the app milestones. See the api repo's `docs/KICKOFF.md
 |---|---|
 | Chart, i18n and animation libraries | Milestone 0 |
 | App name, brand colours, logo | Milestone 2 (placeholders until then), final by 8 |
-| Login method (email, phone + SMS, or both) | Milestones 3 and 4B |
+| ~~Login method~~ — decided: email + password (app ADR 0005) | Milestones 3 and 4B |
 | Where off-server backups are stored | Milestone 4C |
-| Tank status thresholds (Good / Medium / Low) | Milestone 3 |
+| ~~Tank status thresholds~~ — decided: Good ≥ 50%, Medium 20–49%, Low < 20% (app ADR 0005) | Milestone 3 |
 | Domain name | Milestone 8 (before firmware for sale is flashed) |
 | Crash reporting and analytics tools | Milestone 8 |

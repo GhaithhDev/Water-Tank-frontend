@@ -1,26 +1,39 @@
 /**
  * Everything the app must know before showing its first screen: the language
- * (and its layout direction), whether onboarding was completed and which tank
- * the user last picked. The splash screen stays up until this finishes.
+ * (and its layout direction), whether onboarding was completed, whether
+ * someone is signed in, and which tank the user last picked. The splash
+ * screen stays up until this finishes.
  */
 import { useEffect, useState } from 'react';
 
-import { setUpAppLanguage } from '@/i18n/app-language';
+import type { TankId } from '@/api/mock';
+import { loadAuthTokens } from '@/features/auth/auth-tokens';
 import { loadHasCompletedOnboarding } from '@/features/onboarding/onboarding-state';
 import { loadSelectedTankId } from '@/features/tanks/selected-tank';
-import type { TankId } from '@/api/mock';
+import { setUpAppLanguage } from '@/i18n/app-language';
 
 export type AppStartupState =
   | { status: 'loading' }
-  | { status: 'ready'; hasCompletedOnboarding: boolean; selectedTankId: TankId | null };
+  | {
+      status: 'ready';
+      hasCompletedOnboarding: boolean;
+      isSignedIn: boolean;
+      selectedTankId: TankId | null;
+    };
 
 async function runStartup(): Promise<AppStartupState> {
   await setUpAppLanguage();
-  const [hasCompletedOnboarding, selectedTankId] = await Promise.all([
+  const [hasCompletedOnboarding, authTokens, selectedTankId] = await Promise.all([
     loadHasCompletedOnboarding(),
+    loadAuthTokens(),
     loadSelectedTankId(),
   ]);
-  return { status: 'ready', hasCompletedOnboarding, selectedTankId };
+  return {
+    status: 'ready',
+    hasCompletedOnboarding,
+    isSignedIn: authTokens !== null,
+    selectedTankId,
+  };
 }
 
 export function useAppStartup(): AppStartupState {

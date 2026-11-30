@@ -13,11 +13,19 @@ const LTR_ISOLATE_START = '\u2066';
 const LTR_ISOLATE_END = '\u2069';
 
 /**
+ * Keeps text that reads left to right (a code, "72%") in one piece and in
+ * order when it sits inside Arabic text.
+ */
+export function isolateLeftToRight(text: string): string {
+  return `${LTR_ISOLATE_START}${text}${LTR_ISOLATE_END}`;
+}
+
+/**
  * A level as shown to users: "72%". Kept as one left-to-right unit so it
  * reads "72%" inside Arabic sentences too, as in the design.
  */
 export function formatPercent(value: number): string {
-  return `${LTR_ISOLATE_START}${formatWholeNumber(value)}%${LTR_ISOLATE_END}`;
+  return isolateLeftToRight(`${formatWholeNumber(value)}%`);
 }
 
 /** Whole number with thousands separators, e.g. 1440 → "1,440". */

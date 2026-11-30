@@ -31,12 +31,49 @@ export interface Page<Item> {
 export interface CurrentUser {
   id: UserId;
   displayName: string;
+  email: string;
+}
+
+/**
+ * What sign in and sign up return. The access token is short-lived; the
+ * refresh token rotates on every refresh (CLAUDE.md §6). Both are kept in
+ * secure storage on the phone.
+ */
+export interface AuthTokens {
+  accessToken: string;
+  refreshToken: string;
+}
+
+export interface SignInRequest {
+  email: string;
+  password: string;
+}
+
+export interface SignUpRequest {
+  displayName: string;
+  email: string;
+  password: string;
+}
+
+export interface PasswordResetRequest {
+  email: string;
+}
+
+export interface PasswordResetConfirmation {
+  email: string;
+  /** The 6-digit code from the reset email. */
+  code: string;
+  newPassword: string;
 }
 
 export interface Group {
   id: GroupId;
   name: string;
   tankIds: TankId[];
+}
+
+export interface GroupInput {
+  name: string;
 }
 
 /** Good ≥ 50%, Medium 20–49%, Low < 20%: decided by the API, not the app. */
@@ -53,23 +90,62 @@ export type TankLevel =
     }
   | { kind: 'awaitingFirstReading' };
 
+/** Wi-Fi signal at the sensor, graded by the API from the reported RSSI. */
+export type SignalStrength = 'strong' | 'fair' | 'weak';
+
 export interface DeviceSummary {
   id: DeviceId;
   isOnline: boolean;
   /** Null until the device has reported at least once. */
   lastSeenAt: IsoDateTime | null;
   batteryStatus: 'ok' | 'low';
+  /** Null until the device has reported at least once. */
+  signalStrength: SignalStrength | null;
+  /** Semantic version the device last reported, e.g. "1.0.3"; null before. */
+  firmwareVersion: string | null;
 }
+
+/**
+ * The tank's shape and inside dimensions, in millimetres. The API turns a
+ * measured distance into litres from these; the app never does that maths.
+ */
+export type TankShape =
+  | { kind: 'verticalCylinder'; diameterMm: number; heightMm: number }
+  | { kind: 'horizontalCylinder'; diameterMm: number; lengthMm: number }
+  | { kind: 'rectangular'; lengthMm: number; widthMm: number; heightMm: number };
+
+export type TankShapeKind = TankShape['kind'];
 
 export interface Tank {
   id: TankId;
   groupId: GroupId;
   name: string;
+  /** Computed by the API from the shape. */
   capacityLitres: number;
+  shape: TankShape;
   level: TankLevel;
   /** Null until there is enough history for an estimate; never invented. */
   daysRemainingEstimate: number | null;
   device: DeviceSummary;
+}
+
+/** The editable parts of a tank. */
+export interface TankInput {
+  name: string;
+  groupId: GroupId;
+  shape: TankShape;
+}
+
+/** What the QR code on a sensor holds (or the user types in). */
+export interface DeviceClaim {
+  deviceId: DeviceId;
+  /** One-time code printed with the device ID; proves the user has the sensor. */
+  claimCode: string;
+}
+
+/** Adds a tank and links (claims) its sensor to the account in one step. */
+export interface NewTankInput extends TankInput {
+  claim: DeviceClaim;
 }
 
 export type StatsRange = '24h' | 'week' | 'month';
@@ -115,4 +191,40 @@ export type NotificationType = AppNotification['type'];
 
 export interface UnreadNotificationCount {
   unreadCount: number;
+}
+
+/**
+ * Alert categories a user can turn on or off, one per Android notification
+ * channel (CLAUDE.md §7). "Tank full" and "water stopped" share a category.
+ */
+export type AlertCategory =
+  'waterArriving' | 'tankFullOrStopped' | 'lowWater' | 'lowBattery' | 'deviceOffline';
+
+/** Per user: whether each alert category is pushed to this user's phones. */
+export type NotificationPreferences = Record<AlertCategory, boolean>;
+
+export type HouseholdRole = 'owner' | 'member';
+
+export interface HouseholdMember {
+  userId: UserId;
+  displayName: string;
+  role: HouseholdRole;
+  isCurrentUser: boolean;
+}
+
+/** A code another person enters to join the household. */
+export interface HouseholdInvite {
+  /** Eight letters and digits, shown as "ABCD-2345". */
+  code: string;
+  expiresAt: IsoDateTime;
+}
+
+export interface Household {
+  members: HouseholdMember[];
+  /** Only the owner sees the current invite; null when there is none. */
+  activeInvite: HouseholdInvite | null;
+}
+
+export interface JoinHouseholdRequest {
+  inviteCode: string;
 }

@@ -5,9 +5,9 @@ import {
   fetchTank,
   fetchTanks,
   fetchUnreadNotificationCount,
-  MockApiError,
   NOTIFICATIONS_PAGE_SIZE,
 } from './mock-api';
+import { MockApiError } from './mock-server';
 import { setMockScenario } from './mock-scenario';
 import type { AppNotification, TankId } from './types';
 
