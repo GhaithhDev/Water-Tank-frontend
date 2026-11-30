@@ -19,7 +19,7 @@ Use `expo-camera` (approved by the developer, 2026-11-30), with a "type the code
 
 - The microphone permission is turned off in the config plugin: the app never records audio.
 - The camera is only asked for on the scan step of the add-tank flow, with a short explanation, not at app start.
-- Reading the QR payload is one module (`src/features/add-tank/device-qr-code.ts`). The payload format is a proposal until the firmware exists (milestone 7); see `docs/api-needs.md`.
+- Reading the QR payload is one module (`src/features/add-tank/device-claim-code.ts`). The payload format is a proposal until the firmware exists (milestone 7); see `docs/api-needs.md`.
 
 ## Consequences
 

@@ -45,6 +45,13 @@ Scenarios: `normal` (default), `slow` (4-second responses), `empty` (a new accou
 
 Fetched data is saved on the phone for offline use, so after switching scenarios a screen may still show the data from the previous run until it refetches (in `error`, it keeps showing it: that's the intended offline behaviour).
 
+Test values for trying the flows (all in `src/api/mock/`, none of them real):
+
+- **Log in:** `ahmad@example.com` (household owner) or `sara@example.com` (member), with the password in `MOCK_PASSWORD` in `mock-auth-api.ts`. Signing up makes a new, empty account.
+- **Forgot password:** the code is `MOCK_PASSWORD_RESET_CODE` in `mock-auth-api.ts`; no email is sent.
+- **Add a tank:** type a sensor ID and code from `MOCK_UNCLAIMED_DEVICES` in `mock-data.ts` ("Type the code instead"). The first reading arrives about 8 seconds after the tank is added.
+- **Join a household:** sign up as a new user, then enter `MOCK_JOINABLE_INVITE_CODE` from `mock-household-api.ts`.
+
 ## Language and right-to-left
 
 Arabic is the main language: the app opens in Arabic on first launch, whatever the phone's language, and remembers the user's choice once they switch. Switching between Arabic and English reloads the app, because React Native only changes layout direction on a reload. Use `start`/`end` in styles, never `left`/`right`, and `DirectionalIcon` for arrows and chevrons so they flip in Arabic.
