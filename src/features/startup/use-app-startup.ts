@@ -1,25 +1,26 @@
 /**
  * Everything the app must know before showing its first screen: the language
- * (and its layout direction) and whether onboarding was completed. The splash
- * screen stays up until this finishes.
+ * (and its layout direction), whether onboarding was completed and which tank
+ * the user last picked. The splash screen stays up until this finishes.
  */
 import { useEffect, useState } from 'react';
 
 import { setUpAppLanguage } from '@/i18n/app-language';
 import { loadHasCompletedOnboarding } from '@/features/onboarding/onboarding-state';
+import { loadSelectedTankId } from '@/features/tanks/selected-tank';
+import type { TankId } from '@/api/mock';
 
 export type AppStartupState =
   | { status: 'loading' }
-  // The app is reloading to apply a new layout direction; render nothing.
-  | { status: 'reloading' }
-  | { status: 'ready'; hasCompletedOnboarding: boolean };
+  | { status: 'ready'; hasCompletedOnboarding: boolean; selectedTankId: TankId | null };
 
 async function runStartup(): Promise<AppStartupState> {
-  const languageResult = await setUpAppLanguage();
-  if (languageResult === 'reloading') {
-    return { status: 'reloading' };
-  }
-  return { status: 'ready', hasCompletedOnboarding: await loadHasCompletedOnboarding() };
+  await setUpAppLanguage();
+  const [hasCompletedOnboarding, selectedTankId] = await Promise.all([
+    loadHasCompletedOnboarding(),
+    loadSelectedTankId(),
+  ]);
+  return { status: 'ready', hasCompletedOnboarding, selectedTankId };
 }
 
 export function useAppStartup(): AppStartupState {

@@ -12,6 +12,7 @@ import type {
   Group,
   GroupId,
   GroupStats,
+  NotificationId,
   Page,
   StatsRange,
   Tank,
@@ -53,7 +54,8 @@ async function respond<Result>(produce: (data: MockData) => Result): Promise<Res
     throw new MockApiError(HTTP_SERVICE_UNAVAILABLE, 'Mock API: simulated server error');
   }
   const result = produce(scenario === 'empty' ? emptyData : householdData);
-  return JSON.parse(JSON.stringify(result)) as Result;
+  // Mutations return nothing; JSON has no "undefined", so pass it through.
+  return result === undefined ? result : (JSON.parse(JSON.stringify(result)) as Result);
 }
 
 function notFound(what: string): never {
@@ -117,4 +119,21 @@ export function fetchUnreadNotificationCount(): Promise<UnreadNotificationCount>
   return respond((data) => ({
     unreadCount: data.notifications.filter((notification) => !notification.isRead).length,
   }));
+}
+
+/** POST /v1/notifications/{notificationId}/read */
+export function markNotificationRead(notificationId: NotificationId): Promise<void> {
+  return respond((data) => {
+    const notification =
+      data.notifications.find((candidate) => candidate.id === notificationId) ??
+      notFound('notification');
+    notification.isRead = true;
+  });
+}
+
+/** DELETE /v1/notifications (clears the whole in-app list for the account) */
+export function deleteAllNotifications(): Promise<void> {
+  return respond((data) => {
+    data.notifications.splice(0, data.notifications.length);
+  });
 }

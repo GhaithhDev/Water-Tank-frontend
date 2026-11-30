@@ -1,6 +1,21 @@
 {
   "common": {
-    "back": "Back"
+    "back": "Back",
+    "retry": "Try again",
+    "gotIt": "Got it",
+    "cancel": "Cancel",
+    "loading": "Loading",
+    "comingSoonTitle": "Coming soon",
+    "comingSoonMessage": "This part of the app is on its way."
+  },
+  "states": {
+    "errorTitle": "Couldn't load this",
+    "errorMessage": "Check your connection and try again.",
+    "offlineWithData": "You're offline. Showing data from {{timeAgo}}.",
+    "offlineNoData": "You're offline. Connect to the internet to load your data."
+  },
+  "time": {
+    "updated": "Updated {{timeAgo}}"
   },
   "languages": {
     "en": "English",
@@ -9,9 +24,23 @@
     "switchTo": "Switch language to {{language}}"
   },
   "onboarding": {
-    "title": "Monitor your water tank from anywhere",
-    "subtitle": "See how much water you have, and get an alert the moment mains water arrives.",
-    "getStarted": "Get started"
+    "pages": {
+      "monitor": {
+        "title": "Monitor your water tank from anywhere",
+        "subtitle": "See how full every tank is and how many litres you have, from your phone."
+      },
+      "alerts": {
+        "title": "Know the moment water arrives",
+        "subtitle": "Get an alert when mains water starts flowing, and when it stops."
+      },
+      "usage": {
+        "title": "Plan with your water history",
+        "subtitle": "Track daily use, fills each month and when to expect the next delivery."
+      }
+    },
+    "next": "Next",
+    "getStarted": "Get started",
+    "pageIndicator": "Page {{current}} of {{total}}"
   },
   "tabs": {
     "home": "Home",
@@ -20,28 +49,108 @@
     "settings": "Settings"
   },
   "home": {
-    "title": "Home",
-    "myTanks": "My tanks"
+    "greeting": "Hello, {{name}}",
+    "currentLevel": "Current water level",
+    "levelA11y": "{{tankName}}: water level {{percent}}",
+    "daysRemainingTitle": "Estimated time left",
+    "daysRemainingValue_one": "About {{count}} day",
+    "daysRemainingValue_other": "About {{count}} days",
+    "volumeTitle": "Water amount",
+    "litres": "{{litres}} litres",
+    "status": {
+      "good": "Tank is healthy",
+      "medium": "Water is getting lower",
+      "low": "Water is running low"
+    },
+    "latestUpdates": "Latest updates",
+    "viewAll": "View all",
+    "noUpdates": "No updates yet",
+    "notificationsButton_one": "Notifications, {{count}} unread",
+    "notificationsButton_other": "Notifications, {{count}} unread",
+    "noTanksTitle": "No tanks yet",
+    "noTanksMessage": "Add your first tank to see its water level here.",
+    "openMyTanks": "Go to My tanks"
   },
   "stats": {
-    "title": "Statistics"
+    "title": "Statistics",
+    "ranges": {
+      "24h": "24 hours",
+      "week": "Week",
+      "month": "Month"
+    },
+    "chartA11y": "{{tankName}} water level over the last {{range}}, now {{percent}}",
+    "noHistory": "No history yet. The chart appears once readings come in.",
+    "averageUseTitle": "Daily average use",
+    "averageUseValue": "{{litres}} L",
+    "fillsTitle": "Fills this month",
+    "fillsValue_one": "{{count}} time",
+    "fillsValue_other": "{{count}} times",
+    "nextArrivalTitle": "Expected next water arrival",
+    "nextArrivalValue": "Expected: {{day}}"
   },
   "notifications": {
-    "title": "Notifications"
+    "title": "Notifications",
+    "deleteAll": "Clear all notifications",
+    "deleteConfirmTitle": "Clear all notifications?",
+    "deleteConfirmMessage": "This removes every notification from the list.",
+    "deleteConfirm": "Clear",
+    "new": "New",
+    "emptyTitle": "No notifications",
+    "emptyMessage": "Alerts about your tanks will appear here.",
+    "types": {
+      "waterArrived": {
+        "title": "Water has arrived!",
+        "body": "Water started flowing into {{groupName}}."
+      },
+      "waterStopped": {
+        "title": "Water supply stopped",
+        "body": "{{litres}} litres were added to {{groupName}}."
+      },
+      "tankFull": {
+        "title": "Tank is full!",
+        "body": "{{tankName}} reached {{percent}}."
+      },
+      "lowWater": {
+        "title": "Water is running low!",
+        "body": "{{tankName}} is at {{percent}}."
+      },
+      "lowBattery": {
+        "title": "Low battery",
+        "body": "Replace the batteries in the {{tankName}} sensor."
+      },
+      "deviceOffline": {
+        "title": "Sensor offline",
+        "body": "The {{tankName}} sensor hasn't reported in."
+      }
+    }
   },
   "settings": {
     "title": "Settings",
     "language": "App language",
-    "myTanks": "My tanks"
+    "myTanks": "My tanks",
+    "notifications": "Notifications",
+    "tankSharing": "Tank sharing",
+    "deviceStatus": "Device status",
+    "deviceConnected": "Connected",
+    "devicesOffline_one": "{{count}} offline",
+    "devicesOffline_other": "{{count}} offline",
+    "helpSupport": "Help & support"
   },
   "tanks": {
     "title": "My tanks",
-    "levelPercent": "{{percent}}%",
+    "addTank": "Add new tank",
     "awaitingFirstReading": "Waiting for the first reading",
+    "showOnHome": "Shows this tank on Home",
+    "emptyTitle": "No tanks yet",
+    "emptyMessage": "Tanks you add will appear here.",
     "status": {
       "good": "Good",
       "medium": "Medium",
       "low": "Low"
     }
+  },
+  "lowWaterAlert": {
+    "title": "Water is running low!",
+    "message": "{{tankName}} is at {{percent}}."
   }
 }

@@ -13,6 +13,8 @@ export const STORAGE_KEYS = {
   // stops an endless reload loop if the direction can't be applied.
   layoutDirectionReloadAttempt: 'i18n.layoutDirectionReloadAttempt',
   queryCache: 'query.cache',
+  // The tank Home and Stats show, chosen in My Tanks.
+  selectedTankId: 'tanks.selectedTankId',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

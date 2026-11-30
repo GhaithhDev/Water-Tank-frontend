@@ -39,7 +39,7 @@ export const colors = {
   badge: '#EF4444',
 
   // Dims the screen behind modals.
-  overlay: 'rgba(3, 10, 30, 0.72)',
+  overlay: 'rgba(3, 10, 30, 0.55)',
 } as const;
 
 export type ColorToken = keyof typeof colors;
