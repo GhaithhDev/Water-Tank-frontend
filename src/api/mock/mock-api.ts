@@ -1,11 +1,14 @@
 /**
- * TEMPORARY (removed in milestone 5): fake API calls the feature hooks use
- * until the generated client exists. Each function stands for one planned
- * endpoint (listed in docs/api-needs.md) and returns the same shape that
- * endpoint will. Swapping to the real client changes only the hooks.
+ * TEMPORARY (removed in milestone 5): fake read endpoints for the account's
+ * tanks, groups, stats and notifications. Each function stands for one
+ * planned endpoint (listed in docs/api-needs.md) and returns the same shape
+ * that endpoint will. Swapping to the real client changes only the hooks.
+ * Changes (add a tank, rename a group, sign in…) are in the other mock-*-api
+ * files.
  */
-import { createEmptyMockData, createMockData, type MockData } from './mock-data';
-import { getMockScenario, MOCK_RESPONSE_DELAY_MS } from './mock-scenario';
+import type { MockData } from './mock-data';
+import { notFound, respond } from './mock-server';
+import { deliverDueFirstReadings } from './mock-tank-api';
 import type {
   AppNotification,
   CurrentUser,
@@ -21,45 +24,12 @@ import type {
   UnreadNotificationCount,
 } from './types';
 
-/** Stands in for an HTTP error response from the API. */
-export class MockApiError extends Error {
-  constructor(
-    readonly status: number,
-    message: string,
-  ) {
-    super(message);
-    this.name = 'MockApiError';
-  }
-}
-
-const HTTP_NOT_FOUND = 404;
-const HTTP_SERVICE_UNAVAILABLE = 503;
-
 /** Page size of the notifications list; the API will choose its own. */
 export const NOTIFICATIONS_PAGE_SIZE = 10;
 
-// Built once when the app starts, so times are relative to app start.
-const householdData = createMockData(new Date());
-const emptyData = createEmptyMockData();
-
-function wait(milliseconds: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, milliseconds));
-}
-
-/** Simulates a network round trip, then returns a copy as JSON would. */
-async function respond<Result>(produce: (data: MockData) => Result): Promise<Result> {
-  const scenario = getMockScenario();
-  await wait(MOCK_RESPONSE_DELAY_MS[scenario]);
-  if (scenario === 'error') {
-    throw new MockApiError(HTTP_SERVICE_UNAVAILABLE, 'Mock API: simulated server error');
-  }
-  const result = produce(scenario === 'empty' ? emptyData : householdData);
-  // Mutations return nothing; JSON has no "undefined", so pass it through.
-  return result === undefined ? result : (JSON.parse(JSON.stringify(result)) as Result);
-}
-
-function notFound(what: string): never {
-  throw new MockApiError(HTTP_NOT_FOUND, `Mock API: ${what} not found`);
+function tanksNow(data: MockData): Tank[] {
+  deliverDueFirstReadings(data, new Date());
+  return data.tanks;
 }
 
 /** GET /v1/me */
@@ -74,12 +44,12 @@ export function fetchGroups(): Promise<Page<Group>> {
 
 /** GET /v1/tanks */
 export function fetchTanks(): Promise<Page<Tank>> {
-  return respond((data) => ({ items: data.tanks, nextCursor: null }));
+  return respond((data) => ({ items: tanksNow(data), nextCursor: null }));
 }
 
 /** GET /v1/tanks/{tankId} */
 export function fetchTank(tankId: TankId): Promise<Tank> {
-  return respond((data) => data.tanks.find((tank) => tank.id === tankId) ?? notFound('tank'));
+  return respond((data) => tanksNow(data).find((tank) => tank.id === tankId) ?? notFound('tank'));
 }
 
 /** GET /v1/tanks/{tankId}/level-history?range= */
@@ -95,11 +65,24 @@ export function fetchTankLevelHistory(
   });
 }
 
+/** A group with no history yet: nothing to estimate, no fills. */
+function emptyGroupStats(groupId: GroupId): GroupStats {
+  return {
+    groupId,
+    averageDailyConsumptionLitres: null,
+    fillsThisMonth: 0,
+    nextWaterArrivalExpectedAt: null,
+  };
+}
+
 /** GET /v1/groups/{groupId}/stats */
 export function fetchGroupStats(groupId: GroupId): Promise<GroupStats> {
-  return respond(
-    (data) => data.groupStats.find((stats) => stats.groupId === groupId) ?? notFound('group'),
-  );
+  return respond((data) => {
+    if (!data.groups.some((group) => group.id === groupId)) {
+      notFound('group');
+    }
+    return data.groupStats.find((stats) => stats.groupId === groupId) ?? emptyGroupStats(groupId);
+  });
 }
 
 /** GET /v1/notifications?cursor= (newest first) */
