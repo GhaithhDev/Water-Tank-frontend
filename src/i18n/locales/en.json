@@ -1,0 +1,47 @@
+{
+  "common": {
+    "back": "Back"
+  },
+  "languages": {
+    "en": "English",
+    "enShort": "EN",
+    "ar": "العربية",
+    "switchTo": "Switch language to {{language}}"
+  },
+  "onboarding": {
+    "title": "Monitor your water tank from anywhere",
+    "subtitle": "See how much water you have, and get an alert the moment mains water arrives.",
+    "getStarted": "Get started"
+  },
+  "tabs": {
+    "home": "Home",
+    "stats": "Stats",
+    "notifications": "Notifications",
+    "settings": "Settings"
+  },
+  "home": {
+    "title": "Home",
+    "myTanks": "My tanks"
+  },
+  "stats": {
+    "title": "Statistics"
+  },
+  "notifications": {
+    "title": "Notifications"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "App language",
+    "myTanks": "My tanks"
+  },
+  "tanks": {
+    "title": "My tanks",
+    "levelPercent": "{{percent}}%",
+    "awaitingFirstReading": "Waiting for the first reading",
+    "status": {
+      "good": "Good",
+      "medium": "Medium",
+      "low": "Low"
+    }
+  }
+}

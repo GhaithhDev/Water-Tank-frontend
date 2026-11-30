@@ -5,7 +5,7 @@
 
 ## Context
 
-The app ships in Arabic and English from day one, one language at a time, switchable in Settings, defaulting to the phone's language (`docs/PROJECT_CONTEXT.md` §6). Arabic switches the whole layout to right-to-left. Text needs interpolation ("Water level is {{percent}}%") and plurals; Arabic has six plural forms (zero, one, two, few, many, other). Push notification text will be translated on the server, so the translation format should be one the API can also read.
+The app ships in Arabic and English from day one, one language at a time, switchable in Settings, with Arabic as the default (`docs/PROJECT_CONTEXT.md` §6). Arabic switches the whole layout to right-to-left. Text needs interpolation ("Water level is {{percent}}%") and plurals; Arabic has six plural forms (zero, one, two, few, many, other). Push notification text will be translated on the server, so the translation format should be one the API can also read.
 
 Options considered:
 
@@ -15,7 +15,7 @@ Options considered:
 
 ## Decision
 
-Use `i18next` with `react-i18next` for translations, and `expo-localization` to read the phone's language and right-to-left setting on first start. Translations live in `src/i18n/` as one JSON file per language, with TypeScript checking that every key used exists. An ESLint rule (`eslint-plugin-i18next`) fails the build on hard-coded text in JSX.
+Use `i18next` with `react-i18next` for translations. The app starts in Arabic unless the user has chosen English; the phone's language is not used (see the update below). Translations live in `src/i18n/` as one JSON file per language, with TypeScript checking that every key used exists. An ESLint rule (`eslint-plugin-i18next`) fails the build on hard-coded text in JSX.
 
 The chosen language is saved on the phone. Switching between a left-to-right and a right-to-left language calls React Native's `I18nManager.forceRTL` and reloads the app, because React Native only applies a direction change after a reload.
 
@@ -28,3 +28,7 @@ Numbers use Western digits in both languages (as in the design) until decided ot
 - The API can use the same JSON format and i18next on the server for notification text if we want one format everywhere.
 - Changing direction needs an app reload; the language switch must explain this or do it smoothly.
 - If Hermes's built-in `Intl.PluralRules` support turns out to be incomplete on a platform, add the `intl-pluralrules` polyfill (an extra dependency; ask first).
+
+## Update — 2026-11-29
+
+Arabic is the product's main and default language. The app no longer picks its first language from the phone: it opens in Arabic until the user switches to English, and Arabic is also the fallback for a missing translation. `expo-localization` stays installed for its config plugin (right-to-left support in native builds) and for reading the phone's time zone later.

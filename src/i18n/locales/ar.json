@@ -1,0 +1,47 @@
+{
+  "common": {
+    "back": "رجوع"
+  },
+  "languages": {
+    "en": "English",
+    "enShort": "EN",
+    "ar": "العربية",
+    "switchTo": "تغيير اللغة إلى {{language}}"
+  },
+  "onboarding": {
+    "title": "راقب خزان المياه من أي مكان",
+    "subtitle": "اعرف كمية المياه لديك، واحصل على تنبيه لحظة وصول المياه.",
+    "getStarted": "ابدأ"
+  },
+  "tabs": {
+    "home": "الرئيسية",
+    "stats": "الإحصائيات",
+    "notifications": "الإشعارات",
+    "settings": "الإعدادات"
+  },
+  "home": {
+    "title": "الرئيسية",
+    "myTanks": "خزاناتي"
+  },
+  "stats": {
+    "title": "الإحصائيات"
+  },
+  "notifications": {
+    "title": "الإشعارات"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "language": "لغة التطبيق",
+    "myTanks": "خزاناتي"
+  },
+  "tanks": {
+    "title": "إدارة الخزانات",
+    "levelPercent": "{{percent}}%",
+    "awaitingFirstReading": "بانتظار أول قراءة",
+    "status": {
+      "good": "جيد",
+      "medium": "متوسط",
+      "low": "منخفض"
+    }
+  }
+}

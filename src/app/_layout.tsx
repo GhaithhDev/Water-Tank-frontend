@@ -1,16 +1,70 @@
 /**
- * Root layout: the navigation container every screen lives in.
- * Milestone 0 only proves the app starts; milestone 1 adds the theme, font
- * loading, i18n, TanStack Query and the onboarding/tabs shell here.
+ * Root layout. Keeps the splash screen up while fonts, the language and the
+ * onboarding flag load, then shows onboarding (first run) or the main app.
+ * Stack.Protected sends the user to whichever group of screens is allowed.
  */
-import { Stack } from 'expo-router';
+import { useFonts } from 'expo-font';
+import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+
+import { OnboardingProvider, useOnboarding } from '@/features/onboarding/onboarding-state';
+import { AppProviders } from '@/features/startup/app-providers';
+import { useAppStartup } from '@/features/startup/use-app-startup';
+import { colors, fontAssets } from '@/theme';
+
+void SplashScreen.preventAutoHideAsync();
+
+function RootNavigator() {
+  const { hasCompletedOnboarding } = useOnboarding();
+
+  return (
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: colors.backgroundBottom },
+      }}
+    >
+      <Stack.Protected guard={!hasCompletedOnboarding}>
+        <Stack.Screen name="onboarding" />
+      </Stack.Protected>
+      <Stack.Protected guard={hasCompletedOnboarding}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="tanks" />
+      </Stack.Protected>
+    </Stack>
+  );
+}
 
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts(fontAssets);
+  const startup = useAppStartup();
+  const fontsSettled = fontsLoaded || fontError !== null;
+  const isReady = fontsSettled && startup.status === 'ready';
+
+  useEffect(() => {
+    if (fontError !== null) {
+      // The app still works with the system font, so carry on and report it.
+      console.error('Loading the app font failed; using the system font', fontError);
+    }
+  }, [fontError]);
+
+  useEffect(() => {
+    if (isReady) {
+      void SplashScreen.hideAsync();
+    }
+  }, [isReady]);
+
+  if (!isReady) {
+    return null;
+  }
+
   return (
-    <>
-      <StatusBar style="light" />
-      <Stack screenOptions={{ headerShown: false }} />
-    </>
+    <AppProviders>
+      <OnboardingProvider initialHasCompletedOnboarding={startup.hasCompletedOnboarding}>
+        <StatusBar style="light" />
+        <RootNavigator />
+      </OnboardingProvider>
+    </AppProviders>
   );
 }
