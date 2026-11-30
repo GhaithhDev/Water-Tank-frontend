@@ -1,14 +1,16 @@
 /**
- * Root layout. Keeps the splash screen up while fonts, the language and the
- * onboarding flag load, then shows onboarding (first run) or the main app,
- * with the low-water alert as a modal over it.
- * Stack.Protected sends the user to whichever group of screens is allowed.
+ * Root layout. Keeps the splash screen up while fonts, the language, the
+ * onboarding flag and the login state load, then shows onboarding (first
+ * run), the login screens (signed out) or the app (signed in).
+ * Stack.Protected sends the user to whichever group of screens is allowed,
+ * so every screen of the app must be listed inside the signed-in group.
  */
 import { useFonts } from 'expo-font';
 import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { AuthSessionProvider, useAuthSession } from '@/features/auth/auth-session';
 import { OnboardingProvider, useOnboarding } from '@/features/onboarding/onboarding-state';
 import { AppProviders } from '@/features/startup/app-providers';
 import { useAppStartup } from '@/features/startup/use-app-startup';
@@ -17,8 +19,12 @@ import { colors, fontAssets } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
 
+/** Screens that slide up over the current one, for short edits and pickers. */
+const MODAL_OPTIONS = { presentation: 'modal' } as const;
+
 function RootNavigator() {
   const { hasCompletedOnboarding } = useOnboarding();
+  const { isSignedIn } = useAuthSession();
 
   return (
     <Stack
@@ -30,9 +36,21 @@ function RootNavigator() {
       <Stack.Protected guard={!hasCompletedOnboarding}>
         <Stack.Screen name="onboarding" />
       </Stack.Protected>
-      <Stack.Protected guard={hasCompletedOnboarding}>
+      <Stack.Protected guard={hasCompletedOnboarding && !isSignedIn}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+      <Stack.Protected guard={hasCompletedOnboarding && isSignedIn}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="tanks" />
+        <Stack.Screen name="tank-details/[tankId]" />
+        <Stack.Screen name="tank-edit/[tankId]" options={MODAL_OPTIONS} />
+        <Stack.Screen name="select-tank" options={MODAL_OPTIONS} />
+        <Stack.Screen name="group-form" options={MODAL_OPTIONS} />
+        <Stack.Screen name="add-tank" />
+        <Stack.Screen name="notification-settings" />
+        <Stack.Screen name="battery-guide" />
+        <Stack.Screen name="tank-sharing" />
+        <Stack.Screen name="join-household" />
         <Stack.Screen
           name="low-water-alert"
           options={{
@@ -73,10 +91,12 @@ export default function RootLayout() {
   return (
     <AppProviders>
       <OnboardingProvider initialHasCompletedOnboarding={startup.hasCompletedOnboarding}>
-        <SelectedTankProvider initialSelectedTankId={startup.selectedTankId}>
-          <StatusBar style="light" />
-          <RootNavigator />
-        </SelectedTankProvider>
+        <AuthSessionProvider initialIsSignedIn={startup.isSignedIn}>
+          <SelectedTankProvider initialSelectedTankId={startup.selectedTankId}>
+            <StatusBar style="light" />
+            <RootNavigator />
+          </SelectedTankProvider>
+        </AuthSessionProvider>
       </OnboardingProvider>
     </AppProviders>
   );

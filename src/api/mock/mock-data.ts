@@ -69,7 +69,7 @@ export const MOCK_MEMBER: CurrentUser = {
 /**
  * Sensors you can add in the add-tank flow: type one of these in "Enter the
  * code instead", or scan a QR code made from it (format in
- * src/features/add-tank/device-qr-code.ts).
+ * src/features/add-tank/device-claim-code.ts).
  */
 export const MOCK_UNCLAIMED_DEVICES: readonly DeviceClaim[] = [
   { deviceId: 'WT-7K2M9Q' as DeviceId, claimCode: '483920' },

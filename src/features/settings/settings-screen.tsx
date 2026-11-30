@@ -1,19 +1,24 @@
 /**
- * Settings tab: app language, notification settings, tank sharing, device
- * status, help and support, and My Tanks. Notification settings, sharing and
- * help are milestone 3, so they say "coming soon" for now.
+ * Settings tab: who is signed in, app language, notification settings and
+ * the battery-saver guide, tank sharing, device status, My Tanks, help and
+ * support, and log out. Help and support is not built yet and says "coming
+ * soon".
  */
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { Alert, StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/app-text';
+import { Card } from '@/components/card';
 import { showComingSoon } from '@/components/coming-soon';
 import { ListRow } from '@/components/list-row';
 import { Pill } from '@/components/pill';
 import { Screen } from '@/components/screen';
 import { ScreenHeader } from '@/components/screen-header';
+import { useCurrentUser } from '@/features/account/account-queries';
+import { useSignOut } from '@/features/auth/auth-queries';
 import { useTanks } from '@/features/tanks/tank-queries';
-import { colors } from '@/theme';
+import { colors, spacing } from '@/theme';
 
 import { useLanguageSwitch } from './use-language-switch';
 
@@ -40,15 +45,47 @@ function DeviceStatusPill() {
   );
 }
 
+function AccountCard() {
+  const user = useCurrentUser().data;
+  if (user === undefined) {
+    return null;
+  }
+  return (
+    <Card style={styles.account}>
+      <AppText variant="heading">{user.displayName}</AppText>
+      <AppText tone="secondary">{user.email}</AppText>
+    </Card>
+  );
+}
+
+function useConfirmSignOut(): () => void {
+  const { t } = useTranslation();
+  const signOut = useSignOut();
+  return () => {
+    Alert.alert(t('settings.signOutConfirmTitle'), t('settings.signOutConfirmMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('settings.signOut'),
+        style: 'destructive',
+        onPress: () => {
+          signOut.mutate();
+        },
+      },
+    ]);
+  };
+}
+
 export function SettingsScreen() {
   const { t } = useTranslation();
   const { currentLanguage, nextLanguage, isSwitching, switchLanguage } = useLanguageSwitch();
-  const comingSoon = () => {
-    showComingSoon(t);
+  const confirmSignOut = useConfirmSignOut();
+  const openMyTanks = () => {
+    router.push('/tanks');
   };
 
   return (
     <Screen header={<ScreenHeader title={t('settings.title')} />}>
+      <AccountCard />
       <ListRow
         icon="globe-outline"
         title={t('settings.language')}
@@ -63,25 +100,43 @@ export function SettingsScreen() {
       <ListRow
         icon="notifications-outline"
         title={t('settings.notifications')}
-        onPress={comingSoon}
+        onPress={() => {
+          router.push('/notification-settings');
+        }}
       />
-      <ListRow icon="people-outline" title={t('settings.tankSharing')} onPress={comingSoon} />
+      <ListRow
+        icon="people-outline"
+        title={t('settings.tankSharing')}
+        onPress={() => {
+          router.push('/tank-sharing');
+        }}
+      />
       <ListRow
         icon="wifi-outline"
         title={t('settings.deviceStatus')}
         endContent={<DeviceStatusPill />}
+        onPress={openMyTanks}
+      />
+      <ListRow icon="water-outline" title={t('settings.myTanks')} onPress={openMyTanks} />
+      <ListRow
+        icon="battery-charging-outline"
+        title={t('batteryGuide.title')}
         onPress={() => {
-          router.push('/tanks');
+          router.push('/battery-guide');
         }}
       />
       <ListRow
-        icon="water-outline"
-        title={t('settings.myTanks')}
+        icon="help-circle-outline"
+        title={t('settings.helpSupport')}
         onPress={() => {
-          router.push('/tanks');
+          showComingSoon(t);
         }}
       />
-      <ListRow icon="help-circle-outline" title={t('settings.helpSupport')} onPress={comingSoon} />
+      <ListRow icon="log-out-outline" title={t('settings.signOut')} onPress={confirmSignOut} />
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  account: { gap: spacing.xxs },
+});

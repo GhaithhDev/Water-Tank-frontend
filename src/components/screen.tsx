@@ -1,6 +1,8 @@
 /**
  * The frame of every screen: the navy gradient background from the design,
- * safe-area padding at the top, and optional scrolling content.
+ * safe-area padding at the top, and optional scrolling content. Scrolling
+ * screens move their content above the keyboard, and a tap on a button
+ * works while the keyboard is open (forms).
  */
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
@@ -29,7 +31,14 @@ export function Screen({ children, header, scrollable = true, edges = ['top'] }:
       <SafeAreaView edges={edges} style={styles.fill}>
         {header}
         {scrollable ? (
-          <ScrollView contentContainerStyle={styles.content}>{children}</ScrollView>
+          <ScrollView
+            contentContainerStyle={styles.content}
+            keyboardShouldPersistTaps="handled"
+            // iOS only; Android resizes the window for the keyboard instead.
+            automaticallyAdjustKeyboardInsets
+          >
+            {children}
+          </ScrollView>
         ) : (
           <View style={[styles.fill, styles.content]}>{children}</View>
         )}
